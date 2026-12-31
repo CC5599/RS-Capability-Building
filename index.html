@@ -1,0 +1,2574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>跨文化管理培训 | Cross-Cultural Management Training</title>
+<style>
+  :root{
+    --brand:#1c4e80;
+    --brand-2:#2f6ea8;
+    --accent:#e8873a;
+    --bg:#eef2f7;
+    --card:#ffffff;
+    --text:#1a2430;
+    --muted:#6d7a89;
+    --line:#dfe6ee;
+    --ok:#1e9e5a;
+    --bad:#d64545;
+    --side:#0f2233;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit;}
+
+  /* ================= 语言切换胶囊 ================= */
+  .lang-pill{
+    display:inline-flex;background:#fff;border-radius:99px;padding:4px;
+    border:1px solid var(--line);box-shadow:0 1px 4px rgba(20,40,70,.06);
+  }
+  .lang-pill.dark{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);box-shadow:none;}
+  .lang-pill button{
+    border:none;background:transparent;color:#5a6a7a;font-size:12.5px;font-weight:600;
+    padding:6px 16px;border-radius:99px;cursor:pointer;transition:all .15s;white-space:nowrap;
+  }
+  .lang-pill.dark button{color:#9fb4c7;}
+  .lang-pill button.on{background:var(--side);color:#fff;box-shadow:0 2px 6px rgba(15,34,51,.25);}
+  .lang-pill.dark button.on{background:#fff;color:var(--side);}
+  .lang-pill button:hover:not(.on){background:#f1f5f9;}
+  .lang-pill.dark button:hover:not(.on){background:rgba(255,255,255,.08);}
+
+  .lang-big .lang-pill button{font-size:14px;padding:9px 24px;}
+
+  /* ================= 门禁页 ================= */
+  .gate{
+    position:fixed;inset:0;z-index:100;
+    background:linear-gradient(140deg,#0f2233 0%,#1c4e80 55%,#2f6ea8 100%);
+    display:flex;align-items:center;justify-content:center;padding:24px;
+  }
+  .gate.hide{display:none;}
+  .gate-card{
+    background:#fff;border-radius:18px;width:100%;max-width:440px;padding:36px 34px 28px;
+    box-shadow:0 26px 70px rgba(5,18,32,.35);
+  }
+  .gate-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:10px;}
+  .gate-badge{
+    display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.6px;
+    color:var(--brand-2);background:#eaf1f8;padding:4px 11px;border-radius:99px;
+  }
+  .gate-card h1{font-size:21px;line-height:1.35;margin-bottom:4px;}
+  .gate-card .h1-en{font-size:14px;color:var(--brand-2);font-weight:600;margin-bottom:10px;}
+  .gate-card .lead{font-size:13px;color:var(--muted);margin-bottom:22px;line-height:1.6;}
+  .gfield{margin-bottom:15px;}
+  .gfield label{display:block;font-size:12.5px;font-weight:700;color:#41505f;margin-bottom:7px;}
+  .gfield label .req{color:var(--bad);}
+  .gfield input{
+    width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;
+    font-size:14.5px;font-family:inherit;color:var(--text);background:#fbfcfe;
+    transition:border-color .15s,box-shadow .15s;
+  }
+  .gfield input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(47,110,168,.13);}
+  .gate-err{
+    font-size:12.5px;color:var(--bad);background:#fdf1f1;border-radius:8px;
+    padding:9px 12px;margin-bottom:14px;display:none;
+  }
+  .gate-err.show{display:block;}
+  .btn-start{
+    width:100%;padding:14px;border:none;border-radius:11px;cursor:pointer;
+    background:var(--brand);color:#fff;font-size:15px;font-weight:700;
+    box-shadow:0 6px 18px rgba(28,78,128,.28);transition:background .15s,transform .1s;
+  }
+  .btn-start:hover{background:#17426d;}
+  .btn-start:active{transform:translateY(1px);}
+  .gate-foot{font-size:11.5px;color:#9aa5b3;text-align:center;margin-top:15px;line-height:1.65;}
+
+  /* ================= 主框架 ================= */
+  .app{display:flex;flex-direction:column;min-height:100vh;}
+  .app.hide{display:none;}
+  .app-body{display:flex;flex:1;min-height:0;}
+
+  .topbar{
+    height:58px;flex:none;background:var(--side);color:#c7d5e3;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:0 22px;position:sticky;top:0;z-index:40;
+    border-bottom:1px solid rgba(255,255,255,.07);
+  }
+  .top-left{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;}
+  .top-brand{
+    font-size:14.5px;font-weight:700;color:#fff;letter-spacing:.2px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25;
+  }
+  .top-brand-en{font-size:11px;color:#8fa6ba;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .top-right{display:flex;align-items:center;gap:14px;flex:none;min-width:0;}
+  .top-user{display:flex;align-items:center;gap:12px;font-size:13px;min-width:0;}
+  .top-user b{color:#fff;font-weight:700;font-size:13.5px;white-space:nowrap;flex:none;}
+  .top-user span{
+    color:#9fb4c7;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .top-user a{
+    color:#5ec8e5;text-decoration:underline;text-underline-offset:3px;
+    cursor:pointer;font-size:12.5px;white-space:nowrap;
+  }
+  .top-user a:hover{color:#8ad9ee;}
+
+  /* 主题切换条：三张独立卡片，中英同行，选中项浮起+蓝描边+底部渐变条 */
+  .course-tabs{
+    flex:none;display:flex;align-items:center;gap:10px;
+    min-height:74px;padding:11px 22px 9px;box-sizing:border-box;
+    background:#fff;border-bottom:1px solid #e3e9f2;
+    position:sticky;top:58px;z-index:39;overflow-x:auto;
+  }
+  .course-tabs::-webkit-scrollbar{height:0;}
+  .course-tab{
+    flex:none;display:flex;align-items:center;gap:8px;
+    height:46px;max-width:430px;padding:0 12px;border-radius:12px;
+    border:1px solid #e3e9f2;background:#fff;cursor:pointer;
+    box-shadow:0 1px 3px rgba(20,40,70,.07);
+    transition:transform .18s,box-shadow .18s,border-color .18s,background .18s;
+    text-align:left;position:relative;overflow:hidden;
+  }
+  .course-tab .tab-num{
+    flex:none;width:22px;height:22px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:#eef3f9;color:#5b7893;font-size:11px;font-weight:800;
+  }
+  .course-tab b{font-size:12.5px;font-weight:700;color:#2d4459;line-height:1.2;white-space:nowrap;flex:none;max-width:65%;overflow:hidden;text-overflow:ellipsis;}
+  .course-tab .tab-en{
+    font-size:10px;color:#93a3b5;line-height:1.2;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;
+  }
+  .course-tab .tab-en::before{content:"·";margin-right:5px;color:#c8d2dd;}
+  .course-tab .tab-badge{
+    flex:none;font-size:10px;font-weight:700;line-height:1;padding:4px 7px;border-radius:99px;
+    white-space:nowrap;background:#eaf4ff;color:var(--brand);border:1px solid #cfe2f6;
+  }
+  .course-tab .tab-badge.ok{background:#e9f7ef;color:var(--ok);border-color:#c7ecd8;}
+  .course-tab .tab-badge.warn{background:#fdf0e6;color:#c06a1e;border-color:#f6d9bd;}
+  .course-tab:hover{background:#f8fbfe;border-color:#cfdce9;transform:translateY(-1px);}
+  .course-tab.on{
+    transform:translateY(-4px);background:#fff;border:2px solid var(--brand);
+    box-shadow:0 12px 26px rgba(15,34,51,.26);padding:0 11px;
+  }
+  .course-tab.on::after{
+    content:"";position:absolute;left:11px;right:11px;bottom:5px;height:3px;border-radius:2px;
+    background:linear-gradient(90deg,var(--brand),var(--accent));
+  }
+  .course-tab.on .tab-num{background:var(--side);color:#fff;}
+  .course-tab.on b{color:var(--side);}
+  .course-tab.on .tab-en{color:#7c93a8;}
+  .course-tab.on .tab-badge{background:#eaf4ff;color:var(--brand);border-color:#cfe2f6;}
+
+  /* 左侧进度栏 */
+  .sidebar{
+    width:280px;flex:none;background:var(--side);color:#c7d5e3;
+    display:flex;flex-direction:column;position:sticky;top:132px;
+    height:calc(100vh - 132px);
+  }
+
+  /* ===== 培训完成证书 ===== */
+  .cert-wrap{max-width:880px;margin:0 auto;padding:4px 0 34px;}
+  .cert{
+    position:relative;background:#fffdf8;border:2px solid #c8a44a;border-radius:5px;
+    padding:44px 52px 74px;box-shadow:0 16px 44px rgba(15,34,51,.16);
+  }
+  .cert::before{
+    content:"";position:absolute;inset:11px;border:1px solid rgba(200,164,74,.45);
+    border-radius:2px;pointer-events:none;
+  }
+  .cert-inner{position:relative;text-align:center;}
+  .cert-kicker{font-size:15px;font-weight:800;letter-spacing:2.5px;color:#16324f;}
+  .cert-kicker.sub{font-size:10.5px;font-weight:600;letter-spacing:1.8px;color:#b0965a;margin-top:5px;}
+  .cert-title{
+    margin-top:22px;font-size:29px;font-weight:800;letter-spacing:3px;color:#16324f;
+    padding-bottom:14px;border-bottom:1px solid #ece2ca;display:inline-block;
+  }
+  .cert-pre{margin-top:20px;font-size:12.5px;color:#9a8f78;letter-spacing:1px;}
+  .cert-name{margin-top:6px;font-size:33px;font-weight:800;color:#16324f;letter-spacing:2px;line-height:1.3;}
+  .cert-comp{margin-top:6px;font-size:13.5px;color:#71808f;}
+  .cert-body{margin:16px auto 0;max-width:580px;font-size:13.5px;line-height:1.95;color:#5b6675;}
+  .cert-rows{margin:20px auto 0;max-width:620px;border-top:1px solid #eee4cd;border-bottom:1px solid #eee4cd;padding:4px 0;}
+  .cert-row{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:9px 8px;font-size:12.8px;color:#33475b;}
+  .cert-row+.cert-row{border-top:1px dashed #f0e8d4;}
+  .cert-row .cname{flex:1 1 auto;min-width:0;text-align:left;line-height:1.55;word-break:break-word;}
+  .cert-row .cscore{flex:none;font-weight:800;color:#16324f;font-size:15px;}
+  .cert-row .cscore i{font-style:normal;font-size:10px;color:#93a3b5;margin-left:2px;}
+  .cert-foot{
+    display:flex;justify-content:center;align-items:center;gap:26px;
+    margin-top:22px;padding-right:96px;font-size:11.5px;color:#8a7f66;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  .cert-seal{
+    position:absolute;right:38px;bottom:34px;width:92px;height:92px;border-radius:50%;
+    border:2px solid rgba(170,54,54,.5);color:rgba(170,54,54,.82);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    transform:rotate(-10deg);
+  }
+  .cert-seal b{font-size:25px;letter-spacing:1px;line-height:1;}
+  .cert-seal span{font-size:8.5px;letter-spacing:1.2px;margin-top:4px;}
+  .cert-tip{text-align:center;font-size:12px;color:#93a3b5;margin:16px 0 0;}
+  .step.cert-step .step-dot{background:linear-gradient(135deg,#c8a44a,#e2c67e);color:#fff;}
+
+  @media (max-width:768px){
+    .course-tabs{position:static;min-height:0;height:auto;padding:11px 14px 9px;}
+    .course-tab{max-width:77vw;}
+    .course-tab b{flex:0 1 auto;min-width:0;}
+    .sidebar{top:auto;height:auto;}
+    .cert{padding:30px 22px 60px;}
+    .cert-title{font-size:22px;letter-spacing:1.5px;}
+    .cert-name{font-size:25px;}
+    .cert-seal{width:70px;height:70px;right:20px;bottom:22px;}
+    .cert-seal b{font-size:19px;}
+    .cert-foot{padding-right:0;flex-direction:column;gap:6px;}
+  }
+  .side-top{padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.08);}
+  .side-top .kicker{font-size:10.5px;letter-spacing:1.5px;color:#6f8ba5;font-weight:700;}
+  .side-progress{margin-top:12px;}
+  .side-progress .bar{height:5px;background:rgba(255,255,255,.13);border-radius:99px;overflow:hidden;}
+  .side-progress .bar i{
+    display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#4b9fd8,#7dd3a8);transition:width .35s ease;
+  }
+  .side-progress .txt{font-size:11px;color:#7f96ab;margin-top:7px;}
+
+  .steps{flex:1;overflow-y:auto;padding:14px 12px;}
+  .step{
+    display:flex;gap:11px;padding:10px 11px;border-radius:10px;margin-bottom:3px;
+    cursor:default;transition:background .15s;
+  }
+  .step.open{cursor:pointer;}
+  .step.open:hover{background:rgba(255,255,255,.06);}
+  .step.active{background:rgba(75,159,216,.18);}
+  .step-dot{
+    width:24px;height:24px;border-radius:50%;flex:none;margin-top:2px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:11.5px;font-weight:800;border:1.5px solid #3c556d;color:#7f96ab;background:transparent;
+  }
+  .step.done .step-dot{background:var(--ok);border-color:var(--ok);color:#fff;}
+  .step.active .step-dot{border-color:#7dd3a8;color:#7dd3a8;}
+  .step.locked{opacity:.45;}
+  .step-body{min-width:0;flex:1;}
+  .step-title{font-size:13px;color:#dbe6f0;line-height:1.4;font-weight:600;}
+  .step.active .step-title{color:#fff;}
+  .step-meta{font-size:10.5px;color:#6f8ba5;margin-top:2px;}
+  .step.done .step-meta{color:#5ec48c;}
+
+  /* 右侧内容区 */
+  .stage{flex:1;min-width:0;padding:24px 28px 80px;}
+  .stage-inner{max-width:880px;margin:0 auto;}
+
+  .stage-bar{display:flex;justify-content:flex-end;margin-bottom:12px;}
+
+  .stage-head{margin-bottom:16px;}
+  .stage-head .badge{
+    display:inline-block;font-size:11px;font-weight:700;color:var(--brand-2);
+    background:#e3edf7;padding:4px 11px;border-radius:99px;margin-bottom:9px;
+  }
+  .stage-head h1{font-size:20px;line-height:1.35;}
+  .stage-head .h1-en{font-size:13.5px;color:var(--brand-2);font-weight:600;margin-top:3px;}
+  .stage-head .hint{font-size:12.5px;color:var(--muted);margin-top:8px;}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .panel + .panel{margin-top:16px;}
+
+  /* 播放器 */
+  .player{background:#0b1622;}
+  .player video{display:block;width:100%;max-height:490px;background:#000;}
+  .player-empty{
+    aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    background:repeating-linear-gradient(45deg,#0d1a27,#0d1a27 12px,#0a151f 12px,#0a151f 24px);
+    color:#6a8298;
+  }
+  .player-empty .ring{width:56px;height:56px;border-radius:50%;border:2px solid #33506b;display:flex;align-items:center;justify-content:center;}
+  .player-empty .ring::after{content:"";width:0;height:0;margin-left:5px;border-left:15px solid #33506b;border-top:9px solid transparent;border-bottom:9px solid transparent;}
+  .player-empty p{font-size:13px;}
+
+  .player-bar{
+    display:flex;align-items:center;gap:13px;flex-wrap:wrap;
+    padding:12px 18px;background:#111f2e;border-top:1px solid rgba(255,255,255,.06);
+  }
+  .player-bar .label{font-size:12px;color:#7f96ab;flex:none;}
+  .rates{display:flex;gap:5px;}
+  .rate{
+    border:1px solid #2c4459;background:transparent;color:#a9bed2;
+    font-size:12px;padding:5px 10px;border-radius:7px;cursor:pointer;transition:all .15s;
+  }
+  .rate:hover{border-color:#4b9fd8;color:#dbe6f0;}
+  .rate.on{background:#4b9fd8;border-color:#4b9fd8;color:#04121f;font-weight:700;}
+  .watch-state{margin-left:auto;font-size:11.5px;color:#7f96ab;}
+  .watch-state b{color:#7dd3a8;}
+  .seek-lock{
+    padding:0 18px 12px;background:#111f2e;font-size:11.5px;color:#6a8298;display:flex;align-items:center;gap:7px;
+  }
+  .seek-lock .ic{color:#e8873a;}
+
+  /* 完成提示 */
+  .unlock-tip{
+    margin-top:14px;padding:15px 19px;border-radius:12px;display:none;
+    background:#eaf8f0;border:1px solid #bfe6cf;
+  }
+  .unlock-tip.show{display:block;}
+  .unlock-tip h4{font-size:14px;color:#12743f;margin-bottom:4px;}
+  .unlock-tip p{font-size:12.5px;color:#3f7a5a;margin-bottom:11px;}
+  .unlock-tip .btn-next{
+    border:none;background:var(--ok);color:#fff;font-size:13px;font-weight:700;
+    padding:9px 20px;border-radius:9px;cursor:pointer;
+  }
+  .unlock-tip .btn-next:hover{background:#177f48;}
+
+  /* 测验 */
+  .questions{padding:4px 24px 22px;}
+  .q{padding:19px 0;border-bottom:1px dashed var(--line);}
+  .q:last-of-type{border-bottom:none;}
+  .q-title{font-size:14px;font-weight:600;display:flex;gap:9px;margin-bottom:12px;line-height:1.65;}
+  .q-tag{font-size:10.5px;font-weight:700;color:var(--brand-2);background:#eaf1f8;padding:2px 8px;border-radius:5px;flex:none;height:20px;line-height:16px;white-space:nowrap;}
+  .q-tag.multi{color:var(--accent);background:#fdf1e6;}
+  .opt{
+    display:flex;align-items:flex-start;gap:11px;padding:11px 14px;margin-bottom:8px;
+    border:1px solid var(--line);border-radius:9px;cursor:pointer;font-size:13.5px;
+    transition:border-color .15s,background .15s;
+  }
+  .opt:hover{border-color:#c3d3e3;background:#fafcff;}
+  .opt input{margin-top:3px;accent-color:var(--brand-2);flex:none;width:15px;height:15px;cursor:pointer;}
+  .opt.selected{border-color:var(--brand-2);background:#f0f6fc;}
+  .opt.correct{border-color:var(--ok);background:#eefaf2;}
+  .opt.wrong{border-color:var(--bad);background:#fdf0f0;}
+  .opt-flag{margin-left:auto;font-size:11px;font-weight:700;flex:none;padding-left:8px;}
+  .opt-flag.ok{color:var(--ok);}
+  .opt-flag.bad{color:var(--bad);}
+
+  .quiz-foot{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    padding:17px 24px;border-top:1px solid var(--line);background:#fafbfd;
+  }
+  .quiz-foot .count{font-size:12.5px;color:var(--muted);}
+  .quiz-foot .count b{color:var(--brand);font-size:15px;}
+  .btn{
+    border:none;border-radius:10px;padding:12px 26px;font-size:14px;font-weight:700;cursor:pointer;
+    transition:transform .1s,background .15s,box-shadow .15s;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 4px 14px rgba(28,78,128,.25);}
+  .btn-primary:hover{background:#17426d;}
+  .btn-primary:disabled{background:#a8b7c6;box-shadow:none;cursor:not-allowed;}
+  .btn-primary.btn-locked{background:#a8b7c6;box-shadow:none;cursor:not-allowed;}
+  .btn-primary.btn-locked:hover{background:#9dabb9;}
+  .btn-ghost{background:#fff;color:var(--brand);border:1px solid var(--line);}
+  .btn-ghost:hover{background:#f4f8fc;}
+
+  /* 结果弹层 */
+  .mask{position:fixed;inset:0;background:rgba(10,22,36,.6);z-index:90;display:none;align-items:center;justify-content:center;padding:20px;}
+  .mask.show{display:flex;}
+  .result{
+    background:#fff;border-radius:18px;width:100%;max-width:470px;padding:32px 28px 24px;text-align:center;
+    box-shadow:0 26px 64px rgba(6,20,36,.34);animation:pop .22s ease-out;
+    max-height:92vh;overflow-y:auto;
+  }
+  .result-wrap{position:relative;width:100%;max-width:470px;display:flex;justify-content:center;}
+  .result-close{
+    position:absolute;top:8px;right:6px;z-index:3;width:34px;height:34px;padding:0;
+    border:1px solid transparent;border-radius:50%;background:transparent;color:#a7b1bd;
+    font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:background .15s,color .15s,border-color .15s;
+  }
+  .result-close:hover{background:#f1f5fa;color:#41505f;border-color:var(--line);}
+  @keyframes pop{from{transform:scale(.94);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .score-ring{width:126px;height:126px;border-radius:50%;margin:0 auto 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:8px solid #e8eef5;}
+  .score-ring.pass{border-color:var(--ok);}
+  .score-ring.fail{border-color:var(--accent);}
+  .score-num{font-size:36px;font-weight:800;line-height:1;}
+  .score-num small{font-size:13px;font-weight:600;color:var(--muted);}
+  .result h3{font-size:18px;margin-bottom:5px;}
+  .result .sub{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.55;}
+  .result-user{display:flex;gap:9px;margin-bottom:15px;}
+  .result-user > div{
+    flex:1;min-width:0;background:#f6f9fc;border:1px solid #e8eff6;border-radius:10px;
+    padding:9px 12px;text-align:left;
+  }
+  .result-user span{display:block;font-size:10.5px;color:var(--muted);margin-bottom:2px;}
+  .result-user b{
+    display:block;font-size:13px;color:var(--brand);font-weight:700;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .result-stats{display:flex;gap:9px;margin-bottom:14px;}
+  .result-line{
+    margin:0 0 16px;padding:10px 12px;border:1px dashed #cfd8e3;border-radius:10px;
+    background:#f7f9fc;color:#33475b;text-align:left;word-break:break-all;
+    font:12.5px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    user-select:all;-webkit-user-select:all;
+  }
+  .card-box{display:none;margin:0 0 16px;}
+  .card-box.show{display:block;}
+  .card-box img{width:100%;border-radius:12px;border:1px solid #e3e9f0;}
+  .card-hint{font-size:11.5px;color:var(--accent);margin-top:8px;line-height:1.5;text-align:center;}
+  .stat{flex:1;background:#f6f9fc;border-radius:10px;padding:10px 8px;}
+  .stat b{display:block;font-size:17px;color:var(--brand);}
+  .stat span{font-size:11px;color:var(--muted);}
+  .result-actions{display:flex;flex-direction:column;gap:9px;}
+  .result-actions .btn{width:100%;}
+  .tip{font-size:11.5px;color:#9aa5b3;margin-top:13px;line-height:1.55;}
+
+  /* ================= 移动端 ================= */
+  @media(max-width:860px){
+    .app-body{flex-direction:column;}
+    .topbar{height:auto;padding:9px 14px;flex-wrap:wrap;gap:8px;}
+    .top-left{max-width:100%;}
+    .top-brand{font-size:13.5px;}
+    .top-right{width:100%;justify-content:space-between;gap:8px;}
+    .top-user{gap:9px;font-size:11.5px;}
+    .top-user b{font-size:12px;}
+    .top-user a{font-size:11.5px;}
+    .lang-pill.dark button{font-size:11.5px;padding:5px 11px;}
+    .sidebar{width:auto;height:auto;position:static;flex-direction:column;}
+    .side-top{padding:14px 16px 10px;}
+    .steps{display:flex;overflow-x:auto;padding:9px 12px;gap:8px;}
+    .step{flex:none;width:152px;margin:0;padding:9px 10px;background:rgba(255,255,255,.05);border-radius:9px;}
+    .step.locked{opacity:.4;}
+    .stage{padding:16px 14px 60px;}
+    .stage-head h1{font-size:17px;}
+    .questions{padding:2px 15px 16px;}
+    .quiz-foot{padding:13px 15px;}
+    .btn{padding:11px 18px;font-size:13px;}
+    .result{padding:26px 20px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= 门禁 ================= -->
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <div class="gate-top">
+      <div class="gate-badge" id="gateBadge">培训学习平台</div>
+      <div class="lang-pill" id="gateLang"></div>
+    </div>
+    <h1 id="gateTitle">跨文化管理培训</h1>
+    <div class="h1-en" id="gateTitleEn">Cross-Cultural Management Training</div>
+    <p class="lead" id="gateLead"></p>
+
+    <div class="gate-err" id="gateErr"></div>
+
+    <div class="gfield">
+      <label for="gName" id="lblName">姓名 <span class="req">*</span></label>
+      <input id="gName" type="text" autocomplete="off">
+    </div>
+    <div class="gfield">
+      <label for="gFactory" id="lblFactory">公司 / 工厂 <span class="req">*</span></label>
+      <input id="gFactory" type="text" autocomplete="off">
+    </div>
+
+    <button class="btn-start" id="gateBtn">开 始 学 习</button>
+    <p class="gate-foot" id="gateFoot"></p>
+  </div>
+</div>
+
+<!-- ================= 主应用 ================= -->
+<div class="app hide" id="app">
+  <header class="topbar">
+    <div class="top-left">
+      <div class="top-brand" id="topBrand">RS 能力建设计划</div>
+      <div class="top-brand-en" id="topBrandEn">RS Capability Building Program</div>
+    </div>
+    <div class="top-right">
+      <div class="lang-pill dark" id="topLang"></div>
+      <div class="top-user">
+        <b id="topName">—</b>
+        <span id="topFactory"></span>
+        <a id="switchUser">切换 Switch</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="course-tabs" id="courseTabs"></nav>
+
+  <div class="app-body">
+    <aside class="sidebar">
+      <div class="side-top">
+        <div class="kicker">LEARNING PATH</div>
+        <div class="side-progress">
+          <div class="bar"><i id="sideBarFill"></i></div>
+          <div class="txt" id="sideBarText"></div>
+        </div>
+      </div>
+      <nav class="steps" id="stepList"></nav>
+    </aside>
+
+    <main class="stage">
+      <div class="stage-inner" id="stageInner"></div>
+    </main>
+  </div>
+</div>
+
+<!-- ================= 结果弹层 ================= -->
+<div class="mask" id="resultMask">
+  <div class="result-wrap">
+  <button class="result-close" id="resultCloseBtn" type="button" aria-label="关闭">×</button>
+  <div class="result">
+    <div class="score-ring" id="scoreRing">
+      <div class="score-num" id="scoreNum">0<small>分</small></div>
+    </div>
+    <h3 id="resultTitle"></h3>
+    <p class="sub" id="resultSub"></p>
+    <div class="result-user">
+      <div><span id="lblRuName">姓名</span><b id="ruName">—</b></div>
+      <div><span id="lblRuFactory">公司 / 工厂</span><b id="ruFactory">—</b></div>
+    </div>
+    <div class="result-stats">
+      <div class="stat"><b id="statCorrect">0</b><span id="lblStatCorrect">答对题数</span></div>
+      <div class="stat"><b id="statTotal">0</b><span id="lblStatTotal">总题数</span></div>
+      <div class="stat"><b id="statTime">0:00</b><span id="lblStatTime">用时</span></div>
+    </div>
+    <div class="card-box" id="cardBox">
+      <img id="cardPreview" alt="result card">
+      <p class="card-hint" id="cardHint"></p>
+    </div>
+    <div class="result-actions">
+      <button class="btn btn-primary" id="sendScoreBtn"></button>
+      <button class="btn btn-ghost" id="saveCardBtn"></button>
+      <button class="btn btn-ghost" id="reviewBtn"></button>
+      <button class="btn btn-ghost" id="retryBtn"></button>
+    </div>
+    <p class="tip" id="resultTip"></p>
+  </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   配置区
+   ============================================================ */
+/* ============================================================
+   总主题 + 三门课程
+   切换主题时 applyCourse() 把所选课程装配进 CONFIG，
+   视频解锁 / 判分 / 成绩单等逻辑全部复用，无需改动
+   ============================================================ */
+const PROGRAM = {
+  zh: "RS 能力建设计划",
+  en: "RS Capability Building Program"
+};
+
+/* 学员身份与语言跨课程共用；学习进度按课程分开存 */
+const IDENTITY_KEY = "rs_program_identity_v1";
+/* 预览模式用独立的身份键，避免把「预览」这个姓名写进正式数据 */
+function idKey() { return NO_SAVE ? "rs_preview_identity_v1" : IDENTITY_KEY; }
+
+const COURSES = [
+  /* ---------- ① 跨文化管理培训（沿用已上线版本，内容未改动） ---------- */
+  {
+  id: "cross",
+  title: { zh: "跨文化管理培训", en: "Cross-Cultural Management Training" },
+
+  passScore: 80,
+
+  // 视频：中文版 / 英文版各一个文件，学员可在页面顶部切换语言
+  videos: [
+    {
+      zh: "第一节 · 文化认知与风险底线",
+      en: "Part 1 · Cultural Awareness and Risk Baselines",
+      srcZh: "videos/cross/part1-cn.mp4",
+      srcEn: "videos/cross/part1-en.mp4"
+    },
+    {
+      zh: "第二节 · 差异场景与沟通演练",
+      en: "Part 2 · Difference Scenarios and Communication Practice",
+      srcZh: "videos/cross/part2-cn.mp4",
+      srcEn: "videos/cross/part2-en.mp4"
+    },
+    {
+      zh: "第三节 · 现场准则与申诉机制",
+      en: "Part 3 · Workplace Standards and Grievance Mechanism",
+      srcZh: "videos/cross/part3-cn.mp4",
+      srcEn: "videos/cross/part3-en.mp4"
+    },
+    {
+      zh: "第四节 · 责任分工与行动落地",
+      en: "Part 4 · Roles, Responsibilities and Action Plan",
+      srcZh: "videos/cross/part4-cn.mp4",
+      srcEn: "videos/cross/part4-en.mp4"
+    }
+  ],
+
+  /* 成绩收集（问卷星）
+     formUrl  ：问卷星的填写链接
+     formMode ："copy"   = 点按钮自动复制成绩单并打开问卷，学员粘贴后提交（免费版可用，推荐）
+                "param"  = 用 URL 参数预填（需问卷星付费版自定义链接，免费版无效）
+     formKeys ：param 模式下各题的「系统题号」，即第 1 题=q1、第 2 题=q2……
+     留空 formUrl 时不显示「提交成绩」按钮 */
+  formType: "wjx",
+  formMode: "copy",
+  /* 三门课统一只出成绩单截图，不跳转问卷星 */
+  formUrl: "",
+  /* 防伪盐：改这里，所有已发出去的成绩单校验码都会失效，上线后不要再改 */
+  salt: "CCMT-2026-SALT-7F3A",
+  formKeys: {
+    name: "q1",
+    factory: "q2",
+    score: "q3",
+    correct: "q4",
+    duration: "q5",
+    time: "q6"
+  },
+
+  /* 测验：满分 100（单选5×10 + 判断5×6 + 情景2×10 = 100） */
+  quiz: {
+    questions: [
+      {
+        kind: "single", points: 10, answer: [1],
+        zh: {
+          q: "本次跨文化管理培训的核心目的是什么？",
+          options: [
+            "判断中国文化和柬埔寨文化哪个更好",
+            "建立双方都能理解、接受的工作场所沟通规则",
+            "要求柬埔寨员工完全适应中国管理方式",
+            "主要为了通过客户审核"
+          ]
+        },
+        en: {
+          q: "What is the core purpose of this cross-cultural management training?",
+          options: [
+            "To decide whether Chinese or Cambodian culture is better",
+            "To establish workplace communication rules that both sides can understand and accept",
+            "To require Cambodian employees to fully adapt to Chinese management style",
+            "Mainly to pass customer audits"
+          ]
+        }
+      },
+      {
+        kind: "single", points: 10, answer: [2],
+        zh: {
+          q: "下列哪种做法最容易让误解升级为冲突或合规风险？",
+          options: [
+            "私下说明工作标准",
+            "请员工复述指令",
+            "当众责骂员工并继续施压",
+            "记录问题并跟进"
+          ]
+        },
+        en: {
+          q: "Which practice is most likely to turn a misunderstanding into conflict or compliance risk?",
+          options: [
+            "Explaining work standards in private",
+            "Asking the employee to repeat the instruction back",
+            "Scolding an employee in public and continuing to apply pressure",
+            "Recording the issue and following up"
+          ]
+        }
+      },
+      {
+        kind: "single", points: 10, answer: [3],
+        zh: {
+          q: "下列哪一项不属于骚扰或虐待行为？",
+          options: [
+            "推、踢、拉扯员工",
+            "辱骂员工或贬低其国籍、性别、宗教",
+            "威胁解雇、当众羞辱、报复投诉者",
+            "按照明确标准和正式程序进行绩效辅导"
+          ]
+        },
+        en: {
+          q: "Which of the following does NOT count as harassment or abuse?",
+          options: [
+            "Pushing, kicking or grabbing an employee",
+            "Insulting an employee or demeaning their nationality, gender or religion",
+            "Threatening dismissal, humiliating in public, or retaliating against a complainant",
+            "Performance coaching carried out under clear standards and formal procedures"
+          ]
+        }
+      },
+      {
+        kind: "single", points: 10, answer: [2],
+        zh: {
+          q: "在公开场合，主管应该重点讲什么？",
+          options: [
+            "某个员工的个人问题",
+            "员工的薪资和隐私",
+            "流程、标准和安全事项",
+            "员工的家庭情况"
+          ]
+        },
+        en: {
+          q: "In public settings, what should supervisors mainly talk about?",
+          options: [
+            "One employee's personal problems",
+            "Employees' salaries and private matters",
+            "Processes, standards and safety matters",
+            "Employees' family situations"
+          ]
+        }
+      },
+      {
+        kind: "single", points: 10, answer: [1],
+        zh: {
+          q: "冲突处理五步法的正确顺序是：",
+          options: [
+            "倾听 → 停止 → 报告 → 分开 → 跟进",
+            "停止 → 分开 → 倾听 → 报告 → 跟进",
+            "报告 → 停止 → 倾听 → 分开 → 跟进",
+            "分开 → 报告 → 停止 → 跟进 → 倾听"
+          ]
+        },
+        en: {
+          q: "What is the correct order of the five-step conflict handling method?",
+          options: [
+            "Listen → Stop → Report → Separate → Follow up",
+            "Stop → Separate → Listen → Report → Follow up",
+            "Report → Stop → Listen → Separate → Follow up",
+            "Separate → Report → Stop → Follow up → Listen"
+          ]
+        }
+      },
+      {
+        kind: "tf", points: 6, answer: [0],
+        zh: { q: "纠正工作错误本身不等于骚扰，但如果纠正方式包含侮辱、威胁或羞辱，就可能越过底线。", options: ["正确（√）", "错误（×）"] },
+        en: { q: "Correcting a work error is not harassment in itself, but if the correction involves insults, threats or humiliation, it may cross the line.", options: ["True (√)", "False (×)"] }
+      },
+      {
+        kind: "tf", points: 6, answer: [1],
+        zh: { q: "只要是为了产量，主管就可以偶尔公开羞辱员工。", options: ["正确（√）", "错误（×）"] },
+        en: { q: "As long as it is for production output, a supervisor may occasionally humiliate employees in public.", options: ["True (√)", "False (×)"] }
+      },
+      {
+        kind: "tf", points: 6, answer: [1],
+        zh: { q: "严重事件可以由主管强迫双方当面对质或私下和解。", options: ["正确（√）", "错误（×）"] },
+        en: { q: "In serious incidents, a supervisor may force both parties to confront each other or settle the matter privately.", options: ["True (√)", "False (×)"] }
+      },
+      {
+        kind: "tf", points: 6, answer: [0],
+        zh: { q: "投诉是风险预警，不是对管理权威的挑战。", options: ["正确（√）", "错误（×）"] },
+        en: { q: "A complaint is a risk warning, not a challenge to management authority.", options: ["True (√)", "False (×)"] }
+      },
+      {
+        kind: "tf", points: 6, answer: [1],
+        zh: { q: "纪律处理可以根据主管与员工关系亲疏灵活变化。", options: ["正确（√）", "错误（×）"] },
+        en: { q: "Disciplinary treatment may vary flexibly depending on how close the supervisor is to the employee.", options: ["True (√)", "False (×)"] }
+      },
+      {
+        kind: "single", points: 10, answer: [1],
+        zh: {
+          q: "一名员工没有听懂主管指令，主管说：「我讲了这么多遍，你为什么还是不懂？」以下哪种处理方式最合适？",
+          options: [
+            "继续重复批评，直到员工不再提问",
+            "停止讽刺，换语言、图示或示范，并请员工复述关键步骤",
+            "让员工自己找同事学习，主管不再负责",
+            "指责员工能力不行，并立即调离岗位"
+          ]
+        },
+        en: {
+          q: "An employee did not understand the supervisor's instruction, and the supervisor said: \u201CI have explained it so many times, why still don't you understand?\u201D Which approach is most appropriate?",
+          options: [
+            "Keep repeating the criticism until the employee stops asking",
+            "Stop the sarcasm, switch language, use diagrams or demonstrations, and ask the employee to repeat the key steps",
+            "Let the employee learn from colleagues on their own and drop responsibility",
+            "Blame the employee's ability and transfer them immediately"
+          ]
+        }
+      },
+      {
+        kind: "single", points: 10, answer: [2],
+        zh: {
+          q: "一名员工向工会代表反映主管使用辱骂性语言，主管知道后说：「你敢投诉，以后就甭想排好班。」以下哪种处理方式最合适？",
+          options: [
+            "私下找工会代表，要求帮忙压下投诉",
+            "立即给投诉员工安排差班，防止事情扩大",
+            "立即停止威胁，保护投诉者，报告 HR / 合规部门，并按程序调查和防止报复",
+            "要求员工当众道歉，并书面撤回投诉"
+          ]
+        },
+        en: {
+          q: "An employee reported to the union representative that the supervisor used abusive language. On learning this, the supervisor said: \u201CIf you dare to complain, forget about getting good shifts.\u201D Which approach is most appropriate?",
+          options: [
+            "Privately ask the union representative to help suppress the complaint",
+            "Immediately assign poor shifts to the complaining employee to stop it spreading",
+            "Immediately stop the threat, protect the complainant, report to HR / compliance, and investigate under procedure while preventing retaliation",
+            "Require the employee to apologise in public and withdraw the complaint in writing"
+          ]
+        }
+      }
+    ]
+  }
+  },
+
+  /* ---------- ② 反骚扰和申诉机制 ---------- */
+  {
+    id: "appeal",
+    title: { zh: "反骚扰和申诉机制", en: "Preventing Harassment & Abuse and Establishing Grievance Mechanisms" },
+    passScore: 80,
+    salt: "APPEAL-2026-SALT-9B2E",
+    formType: "wjx",
+    formMode: "copy",
+    /* 本课程只出成绩单截图作证明，不跳转问卷星 */
+    formUrl: "",
+    formKeys: {
+      name: "q1",
+      factory: "q2",
+      score: "q3",
+      correct: "q4",
+      duration: "q5",
+      time: "q6"
+    },
+    videos: [
+      {
+        zh: "第 1 部分 · 骚扰、虐待与歧视的界定",
+        en: "Part 1 · Defining Harassment, Abuse and Discrimination",
+        srcZh: "videos/appeal/part1-cn.mp4",
+        srcEn: "videos/appeal/part1-en.mp4"
+      },
+      {
+        zh: "第 2 部分 · 申诉渠道与调查处理流程",
+        en: "Part 2 · Grievance Channels and Investigation Process",
+        srcZh: "videos/appeal/part2-cn.mp4",
+        srcEn: "videos/appeal/part2-en.mp4"
+      }
+    ],
+    quiz: {
+      questions: [
+        {
+          kind: "single", points: 10, answer: [1],
+          zh: {
+            q: "以下哪项最准确地描述了职场骚扰？",
+            options: [
+              "只有故意伤害员工的行为才属于骚扰",
+              "任何不受欢迎、令人感到冒犯或不适的言语或行为，都可能构成骚扰",
+              "只有主管对员工的行为才属于骚扰",
+              "只要是为了提高生产效率，就不属于骚扰"
+            ]
+          },
+          en: {
+            q: "Which statement best describes workplace harassment?",
+            options: [
+              "Only actions intended to harm employees are harassment",
+              "Any unwelcome words or conduct that offend or make someone uncomfortable may constitute harassment",
+              "Only a supervisor's conduct toward an employee can be harassment",
+              "Conduct is not harassment if it is intended to improve productivity"
+            ]
+          }
+        },
+        {
+          kind: "single", points: 10, answer: [1],
+          zh: {
+            q: "员工向主管反映自己受到同事持续嘲笑和侮辱，主管首先应该怎么做？",
+            options: [
+              "告诉员工不要太敏感",
+              "认真倾听并了解具体情况",
+              "直接认定双方都有责任",
+              "要求员工当面与对方争论"
+            ]
+          },
+          en: {
+            q: "An employee reports repeated ridicule and insults by a co-worker. What should the supervisor do first?",
+            options: [
+              "Tell the employee not to be so sensitive",
+              "Listen carefully and understand the situation",
+              "Immediately assume both parties are at fault",
+              "Tell the employee to confront the co-worker"
+            ]
+          }
+        },
+        {
+          kind: "single", points: 10, answer: [2],
+          zh: {
+            q: "员工提出申诉后，以下哪种做法符合保密原则？",
+            options: [
+              "在部门会议上公开投诉人的姓名",
+              "将投诉内容告知无关员工",
+              "仅向有必要参与处理的相关人员提供信息",
+              "将投诉内容作为员工之间讨论的话题"
+            ]
+          },
+          en: {
+            q: "After an employee submits a grievance, which action follows the principle of confidentiality?",
+            options: [
+              "Announce the complainant's name at a department meeting",
+              "Share the complaint with unrelated employees",
+              "Share information only with people who need it to handle the case",
+              "Allow employees to discuss the complaint"
+            ]
+          }
+        },
+        {
+          kind: "tf", points: 10, answer: [0],
+          zh: {
+            q: "主管可以根据员工的工作表现提出批评，但应避免使用侮辱、威胁或羞辱性的语言。",
+            options: ["正确（√）", "错误（×）"]
+          },
+          en: {
+            q: "Supervisors may give performance-related feedback, but must avoid insulting, threatening, or humiliating language.",
+            options: ["True (√)", "False (×)"]
+          }
+        },
+        {
+          kind: "tf", points: 10, answer: [0],
+          zh: {
+            q: "即使投诉内容尚未得到证实，管理人员也应认真对待，并避免提前认定投诉人或被投诉人有错。",
+            options: ["正确（√）", "错误（×）"]
+          },
+          en: {
+            q: "Even if a complaint has not been verified, managers should take it seriously and avoid prejudging either party.",
+            options: ["True (√)", "False (×)"]
+          }
+        },
+        {
+          kind: "tf", points: 10, answer: [0],
+          zh: {
+            q: "有效的申诉机制不仅要接收投诉，还应关注调查处理、结果反馈以及后续改善。",
+            options: ["正确（√）", "错误（×）"]
+          },
+          en: {
+            q: "An effective grievance mechanism should receive complaints and also ensure investigation, feedback, and follow-up improvements.",
+            options: ["True (√)", "False (×)"]
+          }
+        },
+        {
+          kind: "multi", points: 10, answer: [0, 2],
+          zh: {
+            q: "以下哪些行为可能属于性骚扰？（双选）",
+            options: [
+              "对员工进行不受欢迎的性暗示或性评论",
+              "正常、礼貌地进行工作沟通",
+              "未经同意触碰员工身体",
+              "根据员工工作表现提供客观反馈"
+            ]
+          },
+          en: {
+            q: "Which of the following may constitute sexual harassment? (Select TWO)",
+            options: [
+              "Making unwelcome sexual suggestions or comments to an employee",
+              "Communicating normally and politely about work",
+              "Touching an employee without consent",
+              "Giving objective feedback on an employee's work performance"
+            ]
+          }
+        },
+        {
+          kind: "multi", points: 10, answer: [0, 2],
+          zh: {
+            q: "作为生产主管，以下哪些做法有助于预防骚扰与虐待？（双选）",
+            options: [
+              "发现员工之间存在辱骂行为时及时制止",
+              "认为员工之间的争执与自己无关，不予理会",
+              "以身作则，尊重不同背景和岗位的员工",
+              "只关注生产结果，不需要关注管理方式"
+            ]
+          },
+          en: {
+            q: "As a production supervisor, which actions help prevent harassment and abuse? (Select TWO)",
+            options: [
+              "Step in when employees insult one another",
+              "Ignore conflicts between employees as unrelated to the supervisor",
+              "Lead by example and respect employees of different backgrounds and roles",
+              "Focus only on production results, not management conduct"
+            ]
+          }
+        },
+        {
+          kind: "multi", points: 10, answer: [0, 1],
+          zh: {
+            q: "员工不敢通过正式渠道投诉，可能是出于哪些顾虑？（双选）",
+            options: [
+              "担心投诉后受到报复",
+              "担心个人信息被泄露",
+              "认为所有投诉都会得到公正处理",
+              "认为申诉渠道一定能够解决所有问题"
+            ]
+          },
+          en: {
+            q: "Why might an employee hesitate to use formal grievance channels? (Select TWO)",
+            options: [
+              "Fear of retaliation after making a complaint",
+              "Fear that personal information may be disclosed",
+              "Believe that every complaint will be handled fairly",
+              "Believe that grievance channels can solve every problem"
+            ]
+          }
+        },
+        {
+          kind: "multi", points: 10, answer: [0, 1],
+          zh: {
+            q: "以下哪些属于员工可以使用的申诉渠道？（双选）",
+            options: [
+              "意见箱",
+              "申诉热线",
+              "在生产线上与主管发生公开争吵",
+              "通过威胁方式要求解决问题"
+            ]
+          },
+          en: {
+            q: "Which of the following are grievance channels employees can use? (Select TWO)",
+            options: [
+              "Suggestion box",
+              "Grievance hotline",
+              "Arguing publicly with a supervisor on the production line",
+              "Using threats to demand a solution"
+            ]
+          }
+        }
+      ]
+    }
+  },
+
+  /* ---------- ③ 雇主、员工代表和工会的权利与义务 ---------- */
+  {
+    id: "labor",
+    title: { zh: "雇主、员工代表和工会的权利与义务", en: "Labour Relations in Cambodia: Rights and Obligations of Employers, Works Councils and Trade Unions" },
+    titleNote: { zh: "柬埔寨劳动法规专题", en: "Cambodian Labour Law" },
+    passScore: 80,
+    salt: "LABOR-2026-SALT-4D71",
+    formType: "wjx",
+    formMode: "copy",
+    /* 本课程只出成绩单截图作证明，不跳转问卷星 */
+    formUrl: "",
+    formKeys: {
+      name: "q1",
+      factory: "q2",
+      score: "q3",
+      correct: "q4",
+      duration: "q5",
+      time: "q6"
+    },
+    videos: [
+      {
+        zh: "第 1 部分 · 员工代表与工会组建",
+        en: "Part 1 · Shop Stewards and Union Formation",
+        srcZh: "videos/labor/part1-cn.mp4",
+        srcEn: "videos/labor/part1-en.mp4"
+      },
+      {
+        zh: "第 2 部分 · 会费代扣与雇主红线",
+        en: "Part 2 · Union Dues and Employer Red Lines",
+        srcZh: "videos/labor/part2-cn.mp4",
+        srcEn: "videos/labor/part2-en.mp4"
+      },
+      {
+        zh: "第 3 部分 · 离职手续与实务案例",
+        en: "Part 3 · Separation Procedures and Case Practice",
+        srcZh: "videos/labor/part3-cn.mp4",
+        srcEn: "videos/labor/part3-en.mp4"
+      }
+    ],
+    quiz: {
+      questions: [
+        {
+          kind: "single", points: 10, answer: [1],
+          zh: {
+            q: "一家有 80 名员工的工厂，应选几名员工代表？",
+            options: [
+              "1 名正式代表，1 名代表助理",
+              "2 名正式代表，2 名代表助理",
+              "3 名正式代表，3 名代表助理",
+              "不需要选举"
+            ]
+          },
+          en: {
+            q: "A factory has 80 employees. How many shop stewards should be elected?",
+            options: [
+              "1 steward and 1 assistant",
+              "2 stewards and 2 assistants",
+              "3 stewards and 3 assistants",
+              "No election is needed"
+            ]
+          }
+        },
+        {
+          kind: "single", points: 10, answer: [1],
+          zh: {
+            q: "员工代表的任期是多久？",
+            options: ["1 年", "2 年", "3 年", "5 年"]
+          },
+          en: {
+            q: "How long is a shop steward's term of office?",
+            options: ["1 year", "2 years", "3 years", "5 years"]
+          }
+        },
+        {
+          kind: "single", points: 10, answer: [2],
+          zh: {
+            q: "成立一个企业工会，至少需要多少名员工？",
+            options: ["5 人", "7 人", "10 人", "30 人"]
+          },
+          en: {
+            q: "What is the minimum number of employees needed to form an enterprise union?",
+            options: ["5", "7", "10", "30"]
+          }
+        },
+        {
+          kind: "single", points: 10, answer: [2],
+          zh: {
+            q: "已注册的工会要取得“最具代表性工会（MRS）”资格，会员或支持人数至少须达到全厂员工的多少？",
+            options: ["10%", "20%", "30%", "50%"]
+          },
+          en: {
+            q: "For a registered union to obtain Most Representative Status (MRS), what minimum share of all employees must be its members or supporters?",
+            options: ["10%", "20%", "30%", "50%"]
+          }
+        },
+        {
+          kind: "tf", points: 10, answer: [0],
+          zh: {
+            q: "没有员工本人的书面同意，雇主不能从工资中代扣工会会费。",
+            options: ["正确（√）", "错误（×）"]
+          },
+          en: {
+            q: "Without the employee's written consent, the employer may not deduct union dues from wages.",
+            options: ["True (√)", "False (×)"]
+          }
+        },
+        {
+          kind: "tf", points: 10, answer: [1],
+          zh: {
+            q: "雇主可以出钱资助自己认可的工会。",
+            options: ["正确（√）", "错误（×）"]
+          },
+          en: {
+            q: "An employer may give money to a union that it favours.",
+            options: ["True (√)", "False (×)"]
+          }
+        },
+        {
+          kind: "multi", points: 20, answer: [0, 1, 2],
+          zh: {
+            q: "下列哪些属于雇主的“红线”（禁止行为）？（全部选对才得分）",
+            options: [
+              "因工会身份不给员工晋升",
+              "出钱资助某个工会",
+              "打击报复作证的员工",
+              "按规定安排员工岗位"
+            ]
+          },
+          en: {
+            q: "Which of the following are “red lines” (prohibited acts) for employers? (All correct answers required)",
+            options: [
+              "Refusing promotion because of union membership",
+              "Funding a union",
+              "Retaliating against a witness",
+              "Assigning work positions according to the rules"
+            ]
+          }
+        },
+        {
+          kind: "multi", points: 20, answer: [0, 1, 2],
+          zh: {
+            q: "案例：小王离职时，公司应该怎么做？（全部选对才得分）",
+            options: [
+              "归还他的劳工证",
+              "48 小时内结清工资",
+              "发给雇佣证明",
+              "扣下劳工证，15 天后再结工资"
+            ]
+          },
+          en: {
+            q: "Case: Wang is leaving the company. What should the company do? (All correct answers required)",
+            options: [
+              "Return his work book",
+              "Pay his final wages within 48 hours",
+              "Issue an employment certificate",
+              "Keep the work book and pay 15 days later"
+            ]
+          }
+        }
+      ]
+    }
+  }
+];
+
+/* 当前生效配置：由 applyCourse() 装配（原为 const，改 var 以便切换课程） */
+var CONFIG = {};
+/* ============================================================ */
+
+/* ---------- 文案字典 ---------- */
+const T = {
+  zh: {
+    platform: "培训学习平台",
+    gateLead: "请填写以下信息后开始学习，学习进度将与你本人对应。",
+    nameLabel: "姓名", namePh: "请输入真实姓名",
+    factoryLabel: "公司 / 工厂", factoryPh: "请输入公司或工厂名称",
+    start: "开 始 学 习",
+    gateFoot: "每个主题包含 2–4 个学习视频，全部看完后解锁该主题的测验。<br>进度会自动保存，刷新页面不会丢失。",
+    requiredErr: "请填写：",
+    name: "姓名", factory: "公司 / 工厂",
+    switchUser: "切换 Switch",
+    confirmSwitch: "切换后本机保存的学习进度将清除，返回登录页重新填写，确定吗？",
+    videosDone: "已完成 {n} / {t} 个视频",
+    stLearning: "学习中", stReady: "可学习", stLocked: "未解锁", stDone: "已完成",
+    stQuizDoing: "答题中", stQuizReady: "可作答", stQuizLocked: "看完视频后解锁",
+    partOf: "第 {i} 节 / 共 {t} 节",
+    hintFirst: "首次观看不可拖动进度条跳过，可调整播放倍速。完整看完后自动解锁下一节。",
+    hintDone: "本节已完成。需要复习可以重新观看，此时可以自由拖动进度条。",
+    speed: "播放速度",
+    watching: "观看中 · 尚未完成", doneLabel: "已完成",
+    seekLock: "本节为首次观看，进度条已锁定，请完整观看后解锁下一节",
+    unlockTitle: "本节已完成",
+    unlockNext: "已解锁「{title}」，可以继续学习。",
+    unlockAll: "全部视频已看完，测验已解锁。",
+    unlockRest: "请继续完成剩余视频。",
+    nextBtn: "继续下一节 →", quizBtn: "进入测验 →",
+    finalQuiz: "最终测验",
+    quizIntro: "共 {n} 题，满分 100 分，{p} 分及格。提交后即可查看分数与错题解析。",
+    answered: "已答 <b>{n}</b> / {t} 题",
+    leftQ: "还差 {n} 题",
+    submit: "提交并查看成绩", submittedBtn: "已提交", viewResult: "查看成绩", close: "关闭",
+    tagSingle: "单选", tagMulti: "多选", tagTf: "判断",
+    needAll: "还有 {n} 题未作答，请全部答完后再提交。",
+    passTitle: "恭喜，测验通过", failTitle: "未达到及格线",
+    passSub: "已通过本次测验（及格分 {n} 分）",
+    failSub: "及格分 {n} 分，可返回查看正确答案后重新作答",
+    statCorrect: "答对题数", statTotal: "总题数", statTime: "用时",
+    sendScore: "复制成绩单并去提交",
+    review: "返回查看错题解析", retry: "重新作答",
+    sendTip: "点击后会自动复制上面这行成绩单，同时打开收集问卷；在问卷输入框里长按粘贴，再点提交即可。",
+    copyOk: "✅ 成绩单已复制。请在打开的问卷里粘贴到输入框，然后点「提交」。",
+    copyFail: "自动复制被浏览器拦截了，请长按上面那行成绩单手动复制。",
+    saveCard: "保存成绩单图片（可作凭证）",
+    cardSaved: "✅ 成绩单图片已保存到「下载」文件夹，可上传到问卷的图片题。",
+    cardHint: "长按上面的图片 → 保存到相册，再到问卷里上传这张图。",
+    noFormTip: "成绩单图片已含防伪校验码，保存后交给培训负责人即可核验。",
+    certStep: "培训证书",
+    stCertReady: "可查看",
+    stCertDoing: "查看中",
+    stCertLocked: "三门课程均需通过",
+    correctAns: "正确答案", yourPick: "你的选择",
+    confirmRetry: "重新作答会清空本次答案和成绩，确定吗？",
+    formBad: "表单链接格式不正确，请检查配置",
+    videoWait: "视频加载中…",
+    langZh: "中文", langEn: "English",
+    reviewHint: "解析：正确答案为"
+  },
+  en: {
+    platform: "Training Platform",
+    gateLead: "Please fill in the information below to start. Your progress will be linked to you.",
+    nameLabel: "Name", namePh: "Enter your full name",
+    factoryLabel: "Company / Factory", factoryPh: "Enter your company or factory name",
+    start: "START LEARNING",
+    gateFoot: "4 video lessons in total. The quiz unlocks after all are completed.<br>Progress is saved automatically and will not be lost on refresh.",
+    requiredErr: "Please fill in: ",
+    name: "Name", factory: "Company / Factory",
+    switchUser: "Switch",
+    confirmSwitch: "Switching will clear the progress saved on this device and return to the sign-in page. Continue?",
+    videosDone: "{n} of {t} videos completed",
+    stLearning: "In progress", stReady: "Ready", stLocked: "Locked", stDone: "Completed",
+    stQuizDoing: "In progress", stQuizReady: "Ready", stQuizLocked: "Unlocks after videos",
+    partOf: "Part {i} of {t}",
+    hintFirst: "On first viewing the progress bar is locked. You may change the playback speed. The next lesson unlocks when this one finishes.",
+    hintDone: "This lesson is completed. You may rewatch it and skip freely.",
+    speed: "Speed",
+    watching: "Watching · not completed", doneLabel: "Completed",
+    seekLock: "First viewing: the progress bar is locked. Finish the video to unlock the next lesson.",
+    unlockTitle: "Lesson completed",
+    unlockNext: "「{title}」 is now unlocked. You can continue.",
+    unlockAll: "All videos are completed. The quiz is unlocked.",
+    unlockRest: "Please complete the remaining videos.",
+    nextBtn: "Next lesson →", quizBtn: "Go to quiz →",
+    finalQuiz: "Final quiz",
+    quizIntro: "{n} questions, 100 points in total, pass mark {p}. Your score and the correct answers appear right after submission.",
+    answered: "<b>{n}</b> of {t} answered",
+    leftQ: "{n} left",
+    submit: "Submit and see score", submittedBtn: "Submitted", viewResult: "View my score", close: "Close",
+    tagSingle: "Single", tagMulti: "Multiple", tagTf: "True/False",
+    needAll: "{n} question(s) still unanswered. Please answer all before submitting.",
+    passTitle: "Congratulations, you passed", failTitle: "Below the pass mark",
+    passSub: "You passed this quiz (pass mark {n})",
+    failSub: "Pass mark is {n}. You can review the correct answers and try again.",
+    statCorrect: "Correct", statTotal: "Total", statTime: "Time used",
+    sendScore: "Copy result & open form",
+    review: "Review wrong answers", retry: "Try again",
+    sendTip: "Clicking copies the result line above and opens the form; paste it into the text box, then submit.",
+    copyOk: "✅ Copied. Paste it into the form's text box, then click Submit.",
+    copyFail: "Auto-copy was blocked. Please long-press the result line above and copy it manually.",
+    saveCard: "Save result card (as proof)",
+    cardSaved: "✅ Card saved to your Downloads folder. Upload it to the image question in the form.",
+    cardHint: "Long-press the image above → Save to Photos, then upload it in the form.",
+    noFormTip: "The result image carries a verification code — save it and send it to the training owner for checking.",
+    certStep: "Certificate",
+    stCertReady: "Ready to view",
+    stCertDoing: "Viewing",
+    stCertLocked: "All three courses must be passed",
+    correctAns: "Correct", yourPick: "Your choice",
+    confirmRetry: "Retrying will clear your answers and score. Continue?",
+    formBad: "The form link is invalid. Please check the configuration.",
+    videoWait: "Loading video…",
+    langZh: "中文", langEn: "English",
+    reviewHint: "Correct answer:"
+  }
+};
+
+/* 以下常量随课程切换重算，故用 var */
+var TOTAL_VIDEOS = 0;
+var QUIZ_STEP = 0;
+var CERT_STEP = 0;
+var QUESTIONS = [];
+var TOTAL_Q = 0;
+var TOTAL_POINTS = 0;
+
+const state = {
+  course: "cross",
+  lang: "zh",
+  name: "",
+  factory: "",
+  watched: [],
+  pos: [],
+  current: 0,
+  answers: {},
+  quizStart: null,
+  submitted: false,
+  result: null,
+  rate: 1
+};
+
+/* 每门课的学习进度分开存 */
+/* 预览模式用独立前缀存自己的进度与成绩，既能在重载后继续看，也不会污染正式数据 */
+function courseKey(id) { return (NO_SAVE ? "rs_preview_progress_" : "rs_progress_") + id + "_v1"; }
+
+/* 把某门课程装配进 CONFIG，并重算随课程变化的常量 */
+function applyCourse(id) {
+  var c = null;
+  for (var i = 0; i < COURSES.length; i++) { if (COURSES[i].id === id) c = COURSES[i]; }
+  if (!c) c = COURSES[0];
+  CONFIG = c;
+  state.course = c.id;
+  TOTAL_VIDEOS = c.videos.length;
+  QUIZ_STEP = TOTAL_VIDEOS;
+  CERT_STEP = TOTAL_VIDEOS + 1;
+  QUESTIONS = c.quiz.questions;
+  TOTAL_Q = QUESTIONS.length;
+  TOTAL_POINTS = QUESTIONS.reduce(function (s, q) { return s + q.points; }, 0);
+  return c;
+}
+
+/* ---------- 各课程测验成绩（用于回看成绩单、汇总证书） ---------- */
+function examKey(id) { return (NO_SAVE ? "rs_preview_exam_" : "rs_exam_") + id + "_v1"; }
+
+/* 演示模式：?demo=1 时只读假数据，不写任何存储，仅供本地检查页面 */
+var DEMO = false;
+/* 预览模式：?preview=1 时跳过视频只看题，同样不写存储 */
+var NO_SAVE = false;
+
+/* 本次页面内的成绩缓存：预览模式不写盘，也能在切主题后回看成绩与证书 */
+var EXAM_MEM = {};
+
+function examOf(id) {
+  if (DEMO) {
+    var c = COURSES[0];
+    for (var i = 0; i < COURSES.length; i++) { if (COURSES[i].id === id) c = COURSES[i]; }
+    var n = c.quiz.questions.length;
+    return {
+      score: 100, correct: n, total: n, duration: "0:30", detail: [],
+      name: state.name, factory: state.factory, stamp: "2026-12-30 09:00"
+    };
+  }
+  if (Object.prototype.hasOwnProperty.call(EXAM_MEM, id)) return EXAM_MEM[id];
+  try {
+    const raw = localStorage.getItem(examKey(id));
+    if (!raw) return null;
+    const d = JSON.parse(raw);
+    return (d && typeof d.score === "number") ? d : null;
+  } catch (e) { return null; }
+}
+
+function loadExam() { return examOf(state.course); }
+
+function saveExam() {
+  if (DEMO) return;                        /* 演示模式的分数是假数据，不缓存 */
+  if (!state.submitted || !state.result) return;
+  const rec = {
+    score: state.result.score,
+    correct: state.result.correct,
+    total: state.result.total,
+    duration: state.result.duration,
+    detail: state.result.detail || [],
+    name: state.name,
+    factory: state.factory,
+    stamp: state.stamp || nowStamp()
+  };
+  EXAM_MEM[state.course] = rec;
+  try {
+    localStorage.setItem(examKey(state.course), JSON.stringify(rec));
+  } catch (e) {}
+}
+
+/* 三门课是否都已通过（回到及格线之上才算完成） */
+function isCertUnlocked() {
+  for (var i = 0; i < COURSES.length; i++) {
+    var e = examOf(COURSES[i].id);
+    if (!e || e.score < (COURSES[i].passScore || 80)) return false;
+  }
+  return true;
+}
+
+/* ---------- 工具 ---------- */
+function t(key, p) {
+  let s = (T[state.lang] && T[state.lang][key]) || T.zh[key] || key;
+  if (p) Object.keys(p).forEach(k => { s = s.replace(new RegExp("\\{" + k + "\\}", "g"), p[k]); });
+  return s;
+}
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function videoSrc(i) {
+  const v = CONFIG.videos[i];
+  return state.lang === "en" ? (v.srcEn || v.srcZh) : (v.srcZh || v.srcEn);
+}
+function videoTitle(i) {
+  return CONFIG.videos[i][state.lang] || CONFIG.videos[i].zh;
+}
+
+/* ---------- 存取 ---------- */
+function saveProgress() {
+  if (DEMO) return;   /* 演示模式不落盘；预览模式写入独立前缀，不污染正式进度 */
+  try {
+    localStorage.setItem(courseKey(state.course), JSON.stringify({
+      watched: state.watched,
+      pos: state.pos,
+      current: state.current
+    }));
+    localStorage.setItem(idKey(), JSON.stringify({
+      lang: state.lang,
+      name: state.name,
+      factory: state.factory,
+      course: state.course
+    }));
+  } catch (e) {}
+}
+/* 读取姓名/公司/语言/上次课程；返回是否已有姓名 */
+function loadIdentity() {
+  try {
+    const raw = localStorage.getItem(idKey());
+    if (!raw) return false;
+    const d = JSON.parse(raw);
+    if (!d) return false;
+    if (d.lang === "zh" || d.lang === "en") state.lang = d.lang;
+    if (d.course) {
+      for (var i = 0; i < COURSES.length; i++) { if (COURSES[i].id === d.course) state.course = d.course; }
+    }
+    if (!d.name) return false;
+    state.name = d.name || "";
+    state.factory = d.factory || "";
+    return true;
+  } catch (e) { return false; }
+}
+/* 读取当前课程的学习进度与上次测验结果 */
+function loadProgress() {
+  applyCourse(state.course);
+  state.watched = new Array(TOTAL_VIDEOS).fill(false);
+  state.pos = new Array(TOTAL_VIDEOS).fill(0);
+  state.current = 0;
+  state.answers = {};
+  state.quizStart = null;
+  state.submitted = false;
+  state.result = null;
+  state.stamp = null;
+  state.cardDataUrl = null;
+
+  try {
+    const raw = localStorage.getItem(courseKey(state.course));
+    if (raw) {
+      const d = JSON.parse(raw);
+      if (d) {
+        if (Array.isArray(d.watched) && d.watched.length === TOTAL_VIDEOS) state.watched = d.watched;
+        if (Array.isArray(d.pos) && d.pos.length === TOTAL_VIDEOS) state.pos = d.pos;
+        if (typeof d.current === "number") state.current = Math.min(d.current, QUIZ_STEP);
+      }
+    }
+  } catch (e) {}
+
+  /* 恢复本课程上次的测验成绩：随时可回看成绩单、重新截图 */
+  const ex = loadExam();
+  if (ex) {
+    state.submitted = true;
+    state.stamp = ex.stamp || null;
+    state.result = {
+      name: state.name || ex.name || "",
+      factory: state.factory || ex.factory || "",
+      score: ex.score,
+      correct: ex.correct,
+      total: ex.total,
+      duration: ex.duration,
+      detail: ex.detail || []
+    };
+    (ex.detail || []).forEach(function (d) {
+      if (d && d.qi != null) state.answers[d.qi] = (d.picked || []).slice();
+    });
+  }
+}
+
+/* ---------- 解锁 ---------- */
+function isVideoUnlocked(i) { return i === 0 || state.watched[i - 1]; }
+function isQuizUnlocked() { return state.watched.every(Boolean); }
+function watchedCount() { return state.watched.filter(Boolean).length; }
+
+/* ---------- 语言切换 ---------- */
+function renderLangPills() {
+  const html =
+    '<button data-lang="zh" class="' + (state.lang === "zh" ? "on" : "") + '">' + t("langZh") + '</button>' +
+    '<button data-lang="en" class="' + (state.lang === "en" ? "on" : "") + '">' + t("langEn") + '</button>';
+  ["gateLang", "topLang"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+  });
+}
+
+function setLang(lang) {
+  if (lang === state.lang) return;
+  state.lang = lang;
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  saveProgress();
+  applyStaticTexts();
+  renderLangPills();
+  renderCourseTabs();
+  if (!app.classList.contains("hide")) {
+    renderSidebar();
+    renderStage();
+  }
+}
+
+document.addEventListener("click", e => {
+  const tab = e.target.closest(".course-tab");
+  if (tab && tab.dataset.course) { switchCourse(tab.dataset.course); return; }
+  const btn = e.target.closest(".lang-pill button");
+  if (btn && btn.dataset.lang) setLang(btn.dataset.lang);
+});
+
+/* ---------- 静态文案 ---------- */
+function gateCourseListHtml() {
+  return '<div style="margin-top:14px;padding-top:12px;border-top:1px dashed #dbe4ee;font-size:12.5px;line-height:1.95;color:#5b7288">' +
+    COURSES.map(function (c, i) {
+      var main = state.lang === "zh" ? c.title.zh : c.title.en;
+      var sub = state.lang === "zh" ? c.title.en : c.title.zh;
+      var note = c.titleNote ? " · " + c.titleNote[state.lang] : "";
+      return '<div><b style="color:#16324f">' + (i + 1) + '. ' + esc(main) + '</b>' + esc(note) +
+        '<br><span style="color:#93a3b5">' + esc(sub) + '</span></div>';
+    }).join("") + '</div>';
+}
+
+function applyStaticTexts() {
+  document.getElementById("gateBadge").textContent = t("platform");
+  document.getElementById("gateTitle").textContent = PROGRAM[state.lang];
+  document.getElementById("gateTitleEn").textContent = state.lang === "zh" ? PROGRAM.en : PROGRAM.zh;
+  document.getElementById("gateLead").innerHTML = esc(t("gateLead")) + gateCourseListHtml();
+  document.getElementById("lblName").innerHTML = esc(t("nameLabel")) + ' <span class="req">*</span>';
+  document.getElementById("lblFactory").innerHTML = esc(t("factoryLabel")) + ' <span class="req">*</span>';
+  document.getElementById("gName").placeholder = t("namePh");
+  document.getElementById("gFactory").placeholder = t("factoryPh");
+  document.getElementById("gateBtn").textContent = t("start");
+  document.getElementById("gateFoot").innerHTML = state.lang === "zh"
+    ? "每个主题包含 2–4 个学习视频，全部看完即解锁该主题的测验"
+    : "Each topic has 2–4 videos; finish them all to unlock its quiz";
+  document.getElementById("topBrand").textContent = PROGRAM[state.lang];
+  document.getElementById("topBrandEn").textContent = CONFIG.title[state.lang === "zh" ? "en" : "zh"];
+  document.getElementById("switchUser").textContent = t("switchUser");
+  document.getElementById("lblRuName").textContent = t("name");
+  document.getElementById("lblRuFactory").textContent = t("factory");
+  document.getElementById("lblStatCorrect").textContent = t("statCorrect");
+  document.getElementById("lblStatTotal").textContent = t("statTotal");
+  document.getElementById("lblStatTime").textContent = t("statTime");
+  document.getElementById("sendScoreBtn").textContent = t("sendScore");
+  document.getElementById("saveCardBtn").textContent = t("saveCard");
+  document.getElementById("reviewBtn").textContent = t("review");
+  document.getElementById("retryBtn").textContent = t("retry");
+  document.getElementById("resultCloseBtn").setAttribute("aria-label", t("close"));
+  document.getElementById("resultCloseBtn").setAttribute("title", t("close"));
+}
+
+/* ---------- 主题切换条 ---------- */
+function courseAllWatched(c) {
+  try {
+    const raw = localStorage.getItem(courseKey(c.id));
+    if (!raw) return false;
+    const d = JSON.parse(raw);
+    return !!(d && Array.isArray(d.watched) && d.watched.length === c.videos.length && d.watched.every(Boolean));
+  } catch (e) { return false; }
+}
+
+function renderCourseTabs() {
+  const box = document.getElementById("courseTabs");
+  if (!box) return;
+  box.innerHTML = COURSES.map(function (c, i) {
+    const on = c.id === state.course ? " on" : "";
+    const main = state.lang === "zh" ? c.title.zh : c.title.en;
+    const sub = state.lang === "zh" ? c.title.en : c.title.zh;
+
+    /* 角标：有成绩显示分数（绿色=及格，橙色=未及格），只看了视频显示 ✓，都没做不显示 */
+    let badge = "";
+    const ex = examOf(c.id);
+    if (ex && typeof ex.score === "number") {
+      const pass = ex.score >= (c.passScore || 80);
+      badge = '<span class="tab-badge ' + (pass ? "ok" : "warn") + '">✓ ' + ex.score + '</span>';
+    } else if (courseAllWatched(c)) {
+      badge = '<span class="tab-badge ok">✓</span>';
+    }
+
+    return '<button class="course-tab' + on + '" data-course="' + c.id + '">' +
+      '<span class="tab-num">' + (i + 1) + '</span>' +
+      '<b>' + esc(main) + '</b>' +
+      '<span class="tab-en">' + esc(sub) + '</span>' +
+      badge +
+      '</button>';
+  }).join("");
+}
+
+function switchCourse(id) {
+  if (id === state.course) return;
+  saveProgress();
+  state.course = id;
+  loadProgress();   /* 内含 applyCourse，并恢复该课程的进度与上次成绩 */
+  if (NO_SAVE) {
+    /* 预览/演示模式下切主题也直接解锁到测验，方便逐门检查题目 */
+    state.watched = new Array(TOTAL_VIDEOS).fill(true);
+    state.current = TOTAL_VIDEOS;
+  }
+  saveProgress();
+  applyStaticTexts();
+  renderCourseTabs();
+  renderSidebar();
+  renderStage();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ---------- 门禁 ---------- */
+const gate = document.getElementById("gate");
+const app = document.getElementById("app");
+
+function enterApp() {
+  gate.classList.add("hide");
+  app.classList.remove("hide");
+  document.getElementById("topName").textContent = state.name;
+  document.getElementById("topFactory").textContent = state.factory || "";
+  applyStaticTexts();
+  renderCourseTabs();
+  renderSidebar();
+  renderStage();
+}
+
+document.getElementById("gateBtn").addEventListener("click", () => {
+  const name = document.getElementById("gName").value.trim();
+  const factory = document.getElementById("gFactory").value.trim();
+  const err = document.getElementById("gateErr");
+  const missing = [];
+  if (!name) missing.push(t("name"));
+  if (!factory) missing.push(t("factory"));
+  if (missing.length) {
+    err.textContent = t("requiredErr") + missing.join(" / ");
+    err.classList.add("show");
+    if (!name) document.getElementById("gName").focus();
+    else document.getElementById("gFactory").focus();
+    return;
+  }
+  err.classList.remove("show");
+  state.name = name;
+  state.factory = factory;
+  saveProgress();
+  enterApp();
+});
+["gName", "gFactory"].forEach(id => {
+  document.getElementById(id).addEventListener("keydown", e => {
+    if (e.key === "Enter") document.getElementById("gateBtn").click();
+  });
+});
+
+document.getElementById("switchUser").addEventListener("click", () => {
+  if (!confirm(t("confirmSwitch"))) return;
+  try {
+    COURSES.forEach(function (c) {
+      localStorage.removeItem(courseKey(c.id));
+      localStorage.removeItem(examKey(c.id));
+    });
+    localStorage.removeItem(idKey());
+  } catch (e) {}
+  EXAM_MEM = {};
+  location.reload();
+});
+
+/* ---------- 侧栏 ---------- */
+function renderSidebar() {
+  const list = document.getElementById("stepList");
+  list.innerHTML = "";
+
+  CONFIG.videos.forEach((v, i) => {
+    const unlocked = isVideoUnlocked(i);
+    const done = state.watched[i];
+    const active = state.current === i;
+    const el = document.createElement("div");
+    el.className = "step" + (unlocked ? " open" : " locked") + (done ? " done" : "") + (active ? " active" : "");
+    let meta = "";
+    if (done) meta = t("stDone");
+    else if (!unlocked) meta = t("stLocked");
+    else meta = active ? t("stLearning") : t("stReady");
+    el.innerHTML =
+      '<div class="step-dot">' + (done ? "✓" : (i + 1)) + '</div>' +
+      '<div class="step-body">' +
+        '<div class="step-title">' + esc(videoTitle(i)) + '</div>' +
+        '<div class="step-meta">' + meta + '</div>' +
+      '</div>';
+    if (unlocked) {
+      el.addEventListener("click", () => {
+        state.current = i; saveProgress(); renderSidebar(); renderStage();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+    list.appendChild(el);
+  });
+
+  const quizUnlocked = isQuizUnlocked();
+  const quizActive = state.current === QUIZ_STEP;
+  const qEl = document.createElement("div");
+  qEl.className = "step" + (quizUnlocked ? " open" : " locked") + (state.submitted ? " done" : "") + (quizActive ? " active" : "");
+  qEl.innerHTML =
+    '<div class="step-dot">' + (state.submitted ? "✓" : "Q") + '</div>' +
+    '<div class="step-body">' +
+      '<div class="step-title">' + esc(t("finalQuiz")) + '</div>' +
+      '<div class="step-meta">' + (state.submitted && state.result
+        ? t("stDone") + " · " + state.result.score + (state.lang === "zh" ? " 分" : " pts")
+        : (quizUnlocked ? (quizActive ? t("stQuizDoing") : t("stQuizReady")) : t("stQuizLocked"))) + '</div>' +
+    '</div>';
+  if (quizUnlocked) {
+    qEl.addEventListener("click", () => {
+      state.current = QUIZ_STEP; saveProgress(); renderSidebar(); renderStage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+  list.appendChild(qEl);
+
+  /* 第四项：三门课全部通过后才解锁 */
+  const certOpen = isCertUnlocked();
+  const certActive = state.current === CERT_STEP;
+  const cEl = document.createElement("div");
+  cEl.className = "step cert-step" + (certOpen ? " open" : " locked") + (certActive ? " active" : "");
+  cEl.innerHTML =
+    '<div class="step-dot">★</div>' +
+    '<div class="step-body">' +
+      '<div class="step-title">' + esc(t("certStep")) + '</div>' +
+      '<div class="step-meta">' + (certOpen ? (certActive ? t("stCertDoing") : t("stCertReady")) : t("stCertLocked")) + '</div>' +
+    '</div>';
+  if (certOpen) {
+    cEl.addEventListener("click", () => {
+      state.current = CERT_STEP; saveProgress(); renderSidebar(); renderStage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+  list.appendChild(cEl);
+
+  const n = watchedCount();
+  document.getElementById("sideBarFill").style.width = (n / TOTAL_VIDEOS * 100) + "%";
+  document.getElementById("sideBarText").textContent = t("videosDone", { n: n, t: TOTAL_VIDEOS });
+}
+
+/* ---------- 内容区 ---------- */
+const stage = document.getElementById("stageInner");
+
+function renderStage() {
+  if (state.current === CERT_STEP) {
+    if (!isCertUnlocked()) { state.current = 0; }
+    else { renderCert(); return; }
+  }
+  if (state.current === QUIZ_STEP) {
+    if (!isQuizUnlocked()) { state.current = 0; }
+    else {
+      renderQuiz();
+      /* 已交卷的课程切回来时，直接把批改状态还原出来 */
+      if (state.submitted && state.result) markAnswers();
+      return;
+    }
+  }
+  renderVideoStep(state.current);
+}
+
+function langBarHtml() {
+  return '<div class="stage-bar"><div class="lang-pill lang-big">' +
+    '<button data-lang="zh" class="' + (state.lang === "zh" ? "on" : "") + '">' + t("langZh") + '</button>' +
+    '<button data-lang="en" class="' + (state.lang === "en" ? "on" : "") + '">' + t("langEn") + '</button>' +
+    '</div></div>';
+}
+
+function renderVideoStep(i) {
+  const done = state.watched[i];
+  const src = videoSrc(i);
+
+  stage.innerHTML = langBarHtml();
+
+  const head = document.createElement("div");
+  head.className = "stage-head";
+  head.innerHTML =
+    '<div class="badge">' + t("partOf", { i: i + 1, t: TOTAL_VIDEOS }) + '</div>' +
+    '<h1>' + esc(CONFIG.videos[i][state.lang] || "—") + '</h1>' +
+    '<p class="hint">' + (done ? t("hintDone") : t("hintFirst")) + '</p>';
+  stage.appendChild(head);
+
+  const panel = document.createElement("div");
+  panel.className = "panel";
+
+  const pbox = document.createElement("div");
+  pbox.className = "player";
+
+  let videoEl = null;
+  if (src) {
+    videoEl = document.createElement("video");
+    videoEl.src = src;
+    videoEl.controls = true;
+    videoEl.preload = "metadata";
+    videoEl.setAttribute("playsinline", "");
+    pbox.appendChild(videoEl);
+  } else {
+    const ph = document.createElement("div");
+    ph.className = "player-empty";
+    ph.innerHTML = '<div class="ring"></div><p>视频待插入</p>';
+    pbox.appendChild(ph);
+  }
+  panel.appendChild(pbox);
+
+  const bar = document.createElement("div");
+  bar.className = "player-bar";
+  const lb = document.createElement("span");
+  lb.className = "label";
+  lb.textContent = t("speed");
+  bar.appendChild(lb);
+
+  const rateBox = document.createElement("div");
+  rateBox.className = "rates";
+  [0.75, 1, 1.25, 1.5, 2].forEach(r => {
+    const b = document.createElement("button");
+    b.className = "rate" + (r === state.rate ? " on" : "");
+    b.textContent = r + "x";
+    b.addEventListener("click", () => {
+      state.rate = r;
+      if (videoEl) videoEl.playbackRate = r;
+      rateBox.querySelectorAll(".rate").forEach(x => x.classList.remove("on"));
+      b.classList.add("on");
+    });
+    rateBox.appendChild(b);
+  });
+  bar.appendChild(rateBox);
+
+  const ws = document.createElement("span");
+  ws.className = "watch-state";
+  ws.id = "watchState";
+  ws.innerHTML = done ? "<b>" + t("doneLabel") + "</b>" : t("watching");
+  bar.appendChild(ws);
+  panel.appendChild(bar);
+
+  if (!done && src) {
+    const lock = document.createElement("div");
+    lock.className = "seek-lock";
+    lock.innerHTML = '<span class="ic">●</span>' + t("seekLock");
+    panel.appendChild(lock);
+  }
+
+  stage.appendChild(panel);
+
+  const tip = document.createElement("div");
+  tip.className = "unlock-tip";
+  tip.id = "unlockTip";
+  tip.innerHTML =
+    '<h4>' + t("unlockTitle") + '</h4>' +
+    '<p>' + unlockText(i) + '</p>';
+  const nb = document.createElement("button");
+  nb.className = "btn-next";
+  nb.textContent = i < TOTAL_VIDEOS - 1 ? t("nextBtn") : t("quizBtn");
+  nb.addEventListener("click", () => {
+    if (i < TOTAL_VIDEOS - 1) state.current = i + 1;
+    else if (isQuizUnlocked()) state.current = QUIZ_STEP;
+    saveProgress(); renderSidebar(); renderStage();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  tip.appendChild(nb);
+  stage.appendChild(tip);
+
+  if (done) {
+    tip.classList.add("show");
+    if (videoEl) { videoEl.currentTime = state.pos[i] || 0; videoEl.playbackRate = state.rate; }
+  }
+
+  if (videoEl) attachVideoLogic(videoEl, i);
+}
+
+function unlockText(i) {
+  if (i < TOTAL_VIDEOS - 1) return t("unlockNext", { title: esc(videoTitle(i + 1)) });
+  return isQuizUnlocked() ? t("unlockAll") : t("unlockRest");
+}
+
+function attachVideoLogic(video, i) {
+  const guard = { last: state.pos[i] || 0, restoring: true };
+
+  video.addEventListener("loadedmetadata", () => {
+    if (guard.restoring && guard.last > 0 && guard.last < (video.duration || 0) - 1) {
+      video.currentTime = guard.last;
+    }
+    video.playbackRate = state.rate;
+    setTimeout(() => { guard.restoring = false; }, 400);
+  });
+
+  video.addEventListener("timeupdate", () => {
+    if (!video.seeking) {
+      guard.last = video.currentTime;
+      state.pos[i] = video.currentTime;
+    }
+    if (!state.watched[i] && video.duration && video.currentTime >= video.duration - 0.35) {
+      markWatched(i);
+    }
+  });
+
+  video.addEventListener("seeking", () => {
+    if (state.watched[i] || guard.restoring) return;
+    if (video.currentTime - guard.last > 1.2) video.currentTime = guard.last;
+  });
+
+  video.addEventListener("ended", () => markWatched(i));
+}
+
+function markWatched(i) {
+  if (state.watched[i]) return;
+  state.watched[i] = true;
+  saveProgress();
+  renderSidebar();
+
+  const tip = document.getElementById("unlockTip");
+  if (tip) {
+    tip.classList.add("show");
+    const p = tip.querySelector("p");
+    if (p) p.innerHTML = unlockText(i);
+  }
+  const ws = document.getElementById("watchState");
+  if (ws) ws.innerHTML = "<b>" + t("doneLabel") + "</b>";
+  const lock = document.querySelector(".seek-lock");
+  if (lock) lock.remove();
+  const hint = document.querySelector(".stage-head .hint");
+  if (hint) hint.textContent = t("hintDone");
+}
+
+/* ---------- 测验 ---------- */
+function renderQuiz() {
+  if (!isQuizUnlocked()) return;
+  if (state.quizStart === null) state.quizStart = Date.now();
+
+  stage.innerHTML = langBarHtml();
+
+  const head = document.createElement("div");
+  head.className = "stage-head";
+  head.innerHTML =
+    '<div class="badge">' + t("finalQuiz") + '</div>' +
+    '<h1>' + esc(CONFIG.title[state.lang]) + '</h1>' +
+    '<p class="hint">' + t("quizIntro", { n: TOTAL_Q, p: CONFIG.passScore }) + '</p>';
+  stage.appendChild(head);
+
+  const panel = document.createElement("div");
+  panel.className = "panel";
+
+  const qbox = document.createElement("div");
+  qbox.className = "questions";
+  QUESTIONS.forEach((q, qi) => qbox.appendChild(renderQuestion(qi, q)));
+  panel.appendChild(qbox);
+
+  const foot = document.createElement("div");
+  foot.className = "quiz-foot";
+  const cnt = document.createElement("div");
+  cnt.className = "count";
+  cnt.id = "quizCount";
+  foot.appendChild(cnt);
+
+  const viewBtn = document.createElement("button");
+  viewBtn.className = "btn btn-primary";
+  viewBtn.id = "viewResultBtn";
+  viewBtn.style.marginLeft = "auto";
+  viewBtn.style.display = "none";
+  viewBtn.textContent = t("viewResult");
+  viewBtn.addEventListener("click", function () { showResult(); });
+  foot.appendChild(viewBtn);
+
+  const btn = document.createElement("button");
+  btn.className = "btn btn-primary";
+  btn.id = "submitBtn";
+  btn.style.marginLeft = "auto";
+  btn.addEventListener("click", onSubmit);
+  foot.appendChild(btn);
+  panel.appendChild(foot);
+
+  stage.appendChild(panel);
+  updateQuizCount();
+}
+
+function renderQuestion(qi, q) {
+  const isMulti = q.kind === "multi";
+  const data = q[state.lang] || q.zh;
+  const wrap = document.createElement("div");
+  wrap.className = "q";
+  wrap.dataset.qi = qi;
+
+  const tagKey = q.kind === "tf" ? "tagTf" : (isMulti ? "tagMulti" : "tagSingle");
+  const title = document.createElement("div");
+  title.className = "q-title";
+  title.innerHTML = '<span class="q-tag' + (isMulti ? " multi" : "") + '">' + t(tagKey) + '</span>' +
+    '<span>' + esc(data.q) + '</span>';
+  wrap.appendChild(title);
+
+  data.options.forEach((opt, oi) => {
+    const label = document.createElement("label");
+    label.className = "opt";
+    label.dataset.oi = oi;
+
+    const input = document.createElement("input");
+    input.type = isMulti ? "checkbox" : "radio";
+    input.name = "q_" + qi;
+    input.value = oi;
+    if ((state.answers[qi] || []).includes(oi)) {
+      input.checked = true;
+      label.classList.add("selected");
+    }
+    input.addEventListener("change", () => onAnswer(qi, isMulti));
+
+    const span = document.createElement("span");
+    span.textContent = String.fromCharCode(65 + oi) + ". " + opt;
+
+    const flag = document.createElement("span");
+    flag.className = "opt-flag";
+
+    label.appendChild(input);
+    label.appendChild(span);
+    label.appendChild(flag);
+    wrap.appendChild(label);
+  });
+
+  return wrap;
+}
+
+function onAnswer(qi, isMulti) {
+  const wrap = document.querySelector('.q[data-qi="' + qi + '"]');
+  const picked = [];
+  wrap.querySelectorAll("input").forEach(inp => {
+    if (inp.checked) picked.push(Number(inp.value));
+    inp.closest(".opt").classList.toggle("selected", inp.checked);
+  });
+  state.answers[qi] = picked;
+  updateQuizCount();
+}
+
+function answeredCount() {
+  let n = 0;
+  for (let i = 0; i < TOTAL_Q; i++) {
+    const a = state.answers[i];
+    if (a && a.length) n++;
+  }
+  return n;
+}
+
+/* ---------- 第四页：培训完成证书（三门课均通过后解锁） ---------- */
+function certNo() {
+  const parts = [state.name, state.factory];
+  COURSES.forEach(function (c) {
+    const e = examOf(c.id) || {};
+    parts.push(c.id + ":" + (e.score != null ? e.score : "-") + ":" + (e.stamp || "-"));
+  });
+  return "RS-" + checksum(parts.join("|"), "RSCBP-2026-CERT-8A5C");
+}
+
+function renderCert() {
+  stage.innerHTML = langBarHtml();
+  const zh = state.lang === "zh";
+  const rows = COURSES.map(function (c) {
+    const e = examOf(c.id) || {};
+    return '<div class="cert-row">' +
+      '<span class="cname">' + esc(c.title[zh ? "zh" : "en"]) + '</span>' +
+      '<span class="cscore">' + (e.score != null ? e.score : "-") + '<i>' + (zh ? "分" : "pts") + '</i></span>' +
+    '</div>';
+  }).join("");
+
+  const wrap = document.createElement("div");
+  wrap.className = "cert-wrap";
+  wrap.innerHTML =
+    '<div class="cert">' +
+      '<div class="cert-seal"><b>RS</b><span>' + (zh ? "能力建设" : "CAPABILITY") + '</span></div>' +
+      '<div class="cert-inner">' +
+        '<div class="cert-kicker">' + esc(zh ? PROGRAM.zh : PROGRAM.en) + '</div>' +
+        '<div class="cert-kicker sub">' + esc(zh ? PROGRAM.en : PROGRAM.zh) + '</div>' +
+        '<div class="cert-title">' + (zh ? "培训完成证书" : "Certificate of Completion") + '</div>' +
+        '<div class="cert-pre">' + (zh ? "兹证明" : "This is to certify that") + '</div>' +
+        '<div class="cert-name">' + esc(state.name || "—") + '</div>' +
+        '<div class="cert-comp">' + esc(state.factory || "—") + '</div>' +
+        '<p class="cert-body">' + (zh
+          ? "已完成「RS 能力建设计划」全部三门课程的学习与培训后测评，各科成绩均达到合格线，特发此证。"
+          : "has completed all three courses of the RS Capability Building Program and passed every post-training assessment.") + '</p>' +
+        '<div class="cert-rows">' + rows + '</div>' +
+        '<div class="cert-foot">' +
+          '<span class="cert-no">' + (zh ? "证书编号 " : "Certificate No. ") + certNo() + '</span>' +
+          '<span class="cert-date">' + nowStamp() + '</span>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<p class="cert-tip">' + (zh ? "截图保存本页即可作为培训完成证明。" : "Take a screenshot of this page as proof of completion.") + '</p>';
+  stage.appendChild(wrap);
+}
+
+function updateQuizCount() {
+  const el = document.getElementById("quizCount");
+  const n = answeredCount();
+  if (el) el.innerHTML = t("answered", { n: n, t: TOTAL_Q });
+  const btn = document.getElementById("submitBtn");
+  if (btn && !state.submitted) {
+    const left = TOTAL_Q - n;
+    btn.classList.toggle("btn-locked", left > 0);
+    btn.textContent = left > 0 ? t("leftQ", { n: left }) : t("submit");
+  }
+}
+
+function onSubmit() {
+  const left = TOTAL_Q - answeredCount();
+  if (left > 0) {
+    alert(t("needAll", { n: left }));
+    for (let i = 0; i < TOTAL_Q; i++) {
+      const a = state.answers[i];
+      if (!a || !a.length) {
+        const el = document.querySelector('.q[data-qi="' + i + '"]');
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        break;
+      }
+    }
+    return;
+  }
+  grade();
+}
+
+function grade() {
+  let correct = 0, got = 0;
+  const detail = [];
+  QUESTIONS.forEach((q, qi) => {
+    const picked = (state.answers[qi] || []).slice().sort((a, b) => a - b);
+    const right = q.answer.slice().sort((a, b) => a - b);
+    const isRight = picked.length === right.length && picked.every((v, k) => v === right[k]);
+    if (isRight) { correct++; got += q.points; }
+    detail.push({ qi, isRight, picked, right });
+  });
+
+  const score = Math.round(got / TOTAL_POINTS * 100);
+  const sec = Math.max(1, Math.round((Date.now() - (state.quizStart || Date.now())) / 1000));
+  const duration = Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+
+  state.result = { name: state.name, factory: state.factory, score, correct, total: TOTAL_Q, duration, detail };
+  state.submitted = true;
+  state.stamp = state.stamp || nowStamp();
+  state.cardDataUrl = null;
+  saveExam();
+  saveProgress();
+
+  markAnswers();
+  renderSidebar();
+  showResult();
+}
+
+function markAnswers() {
+  state.result.detail.forEach(d => {
+    const wrap = document.querySelector('.q[data-qi="' + d.qi + '"]');
+    if (!wrap) return;
+    wrap.querySelectorAll(".opt").forEach(opt => {
+      const oi = Number(opt.dataset.oi);
+      const flag = opt.querySelector(".opt-flag");
+      opt.classList.remove("selected");
+      flag.textContent = "";
+      flag.className = "opt-flag";
+      if (d.right.includes(oi)) {
+        opt.classList.add("correct");
+        flag.textContent = t("correctAns");
+        flag.classList.add("ok");
+      } else if (d.picked.includes(oi)) {
+        opt.classList.add("wrong");
+        flag.textContent = t("yourPick");
+        flag.classList.add("bad");
+      }
+    });
+    wrap.querySelectorAll("input").forEach(i => i.disabled = true);
+  });
+
+  const vb = document.getElementById("viewResultBtn");
+  if (vb && state.result) {
+    vb.style.display = "";
+    vb.style.marginLeft = "auto";
+    vb.textContent = t("viewResult");
+    vb.disabled = false;
+  }
+  const sb = document.getElementById("submitBtn");
+  if (sb) {
+    sb.disabled = true;
+    sb.classList.remove("btn-locked");
+    sb.textContent = t("submittedBtn");
+    if (vb && state.result) sb.style.marginLeft = "10px";
+  }
+}
+
+function nowStamp() {
+  const d = new Date();
+  const p = n => String(n).padStart(2, "0");
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) +
+    " " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+
+/* 校验码：对「姓名|公司|分数|答对|用时|时间」+ 盐 做哈希取 6 位
+   工厂改任何一个字，校验码就对不上（verify.html 可批量核对） */
+function checksum(str, salt) {
+  let h1 = 0x811c9dc5, h2 = 0x01000193;
+  const full = str + "|" + (salt || CONFIG.salt || "");
+  for (let i = 0; i < full.length; i++) {
+    const c = full.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 16777619) >>> 0;
+    h2 = (h2 + c * (i + 7)) >>> 0;
+    h2 = (h2 ^ (h2 << 5)) >>> 0;
+  }
+  return (h1.toString(36) + h2.toString(36))
+    .toUpperCase().replace(/[^0-9A-Z]/g, "").slice(0, 6).padEnd(6, "0");
+}
+
+/* 成绩单正文：姓名 | 公司 | 课程 | 分数 | 答对 | 用时 | 时间 */
+function resultBody() {
+  const r = state.result;
+  if (!r) return "";
+  const unit = state.lang === "zh" ? "分" : "pts";
+  return [
+    r.name, r.factory, CONFIG.title.zh, r.score + unit,
+    r.correct + "/" + r.total, r.duration, state.stamp || nowStamp()
+  ].join(" | ");
+}
+
+/* 成绩单完整行 = 正文 + " #校验码"
+   粘进问卷后，导出 Excel 用「分列 → 分隔符 |」即可拆成 7 列 */
+function buildResultLine() {
+  const body = resultBody();
+  return body ? body + " #" + checksum(body) : "";
+}
+
+function copyText(txt) {
+  const fallback = () => {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  };
+  // 优先同步 execCommand：在点击手势内最可靠，file:// 与 http 都能用
+  if (fallback()) return Promise.resolve(true);
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(txt).then(() => true).catch(() => false);
+  }
+  return Promise.resolve(false);
+}
+
+function selectResultLine() {
+  try {
+    const el = document.getElementById("resultLine");
+    const rng = document.createRange();
+    rng.selectNodeContents(el);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(rng);
+  } catch (e) {}
+}
+
+/* ---------- 成绩单图片：canvas 绘制，含校验码，可作凭证 ---------- */
+function buildCardDataUrl() {
+  const r = state.result;
+  const pass = r.score >= CONFIG.passScore;
+  const zh = state.lang === "zh";
+  const W = 760, H = 1150, S = 2;
+  const FONT = "'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif";
+  const cv = document.createElement("canvas");
+  cv.width = W * S; cv.height = H * S;
+  const c = cv.getContext("2d");
+  c.scale(S, S);
+
+  const brand = "#16324f", ok = "#0f9d63", bad = "#c0392b", muted = "#7b8794", line = "#e3e9f0";
+  const col = pass ? ok : bad;
+
+  c.fillStyle = "#ffffff"; c.fillRect(0, 0, W, H);
+  c.fillStyle = brand; c.fillRect(0, 0, W, 152);
+
+  c.textAlign = "left";
+  const maxW = W - 92;
+  function fitText(txt, size, weight) {
+    let fs = size;
+    for (let k = 0; k < 40; k++) {
+      c.font = (weight ? "bold " : "") + fs + "px " + FONT;
+      if (c.measureText(txt).width <= maxW || fs <= 10) break;
+      fs -= 1;
+    }
+    return fs;
+  }
+  c.fillStyle = "#ffffff";
+  const fs1 = fitText(CONFIG.title.zh, 30, true);
+  c.font = "bold " + fs1 + "px " + FONT;
+  c.fillText(CONFIG.title.zh, 46, 64);
+  c.fillStyle = "rgba(255,255,255,.72)";
+  const fs2 = fitText(CONFIG.title.en, 17, false);
+  c.font = fs2 + "px " + FONT;
+  c.fillText(CONFIG.title.en, 46, 96);
+  c.font = "14px " + FONT;
+  c.fillStyle = "rgba(255,255,255,.6)";
+  c.fillText(zh ? "培训测验成绩单 / Training Test Result" : "Training Test Result / 培训测验成绩单", 46, 128);
+
+  const cx = W / 2;
+  c.beginPath(); c.arc(cx, 320, 104, 0, Math.PI * 2);
+  c.strokeStyle = col; c.lineWidth = 11; c.stroke();
+  c.textAlign = "center";
+  c.fillStyle = col;
+  c.font = "bold 90px " + FONT;
+  c.fillText(String(r.score), cx, 344);
+  c.font = "bold 22px " + FONT;
+  c.fillText(zh ? "分" : "pts", cx, 382);
+
+  c.font = "bold 27px " + FONT;
+  c.fillText(pass ? (zh ? "测验通过" : "PASSED") : (zh ? "未通过" : "NOT PASSED"), cx, 486);
+
+  const bx = 60, bw = W - 120;
+  const rows = [
+    [zh ? "姓名" : "Name", r.name || "—"],
+    [zh ? "公司 / 工厂" : "Company / Factory", r.factory || "—"],
+    [zh ? "答对题数" : "Correct answers", r.correct + " / " + r.total],
+    [zh ? "用时" : "Time used", r.duration],
+    [zh ? "完成时间" : "Completed at", state.stamp || nowStamp()]
+  ];
+  let y = 552;
+  c.fillStyle = "#f7f9fc";
+  c.fillRect(bx, y - 60, bw, rows.length * 62 + 44);
+  rows.forEach(function (row) {
+    c.textAlign = "left";
+    c.fillStyle = muted;
+    c.font = "17px " + FONT;
+    c.fillText(row[0], bx + 26, y);
+    c.textAlign = "right";
+    c.fillStyle = brand;
+    c.font = "bold 19px " + FONT;
+    c.fillText(String(row[1]).slice(0, 34), bx + bw - 26, y);
+    y += 62;
+  });
+
+  const bodyLine = resultBody();
+
+  c.strokeStyle = line; c.lineWidth = 1;
+  c.beginPath(); c.moveTo(60, 890); c.lineTo(W - 60, 890); c.stroke();
+
+  c.textAlign = "center";
+  c.fillStyle = muted;
+  c.font = "15px " + FONT;
+  c.fillText(zh ? "防伪校验码 / Verification code" : "Verification code", cx, 924);
+  c.fillStyle = brand;
+  c.font = "bold 32px Consolas,Menlo,'Courier New',monospace";
+  c.fillText(checksum(bodyLine), cx, 966);
+  c.fillStyle = "#9aa5b3";
+  c.font = "12.5px " + FONT;
+  c.fillText(
+    zh ? "校验码与成绩绑定，修改姓名、公司、课程、分数或时间任一字段都会失效"
+       : "The code is bound to the result; editing any field, including the course, invalidates it",
+    cx, 996
+  );
+
+  /* 底部核验信息：便于逐字比对，也方便抄进 Excel */
+  c.strokeStyle = line; c.lineWidth = 1;
+  c.beginPath(); c.moveTo(60, 1024); c.lineTo(W - 60, 1024); c.stroke();
+
+  c.fillStyle = "#9aa5b3";
+  c.font = "12px " + FONT;
+  c.fillText(
+    zh ? "核验信息（姓名 · 公司 · 课程 · 分数 · 答对/总 · 用时 · 完成时间）"
+       : "Verification details (name · company · course · score · correct/total · time · completed)",
+    cx, 1052
+  );
+
+  c.fillStyle = brand;
+  let fsBody = 13;
+  c.font = "bold " + fsBody + "px " + FONT;
+  const need = c.measureText(bodyLine).width;
+  if (need > W - 76) {
+    fsBody = Math.max(8, Math.floor(fsBody * (W - 76) / need));
+    c.font = "bold " + fsBody + "px " + FONT;
+  }
+  c.fillText(bodyLine, cx, 1082);
+
+  return cv.toDataURL("image/png");
+}
+
+function saveCard() {
+  const r = state.result;
+  if (!r) return;
+  const url = state.cardDataUrl || buildCardDataUrl();
+  state.cardDataUrl = url;
+  const tip = document.getElementById("resultTip");
+  const mobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  if (mobile) {
+    document.getElementById("cardPreview").src = url;
+    document.getElementById("cardHint").textContent = t("cardHint");
+    document.getElementById("cardBox").classList.add("show");
+    document.getElementById("cardBox").scrollIntoView({ behavior: "smooth", block: "center" });
+    tip.textContent = t("cardHint");
+    tip.style.color = "var(--accent)";
+    return;
+  }
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = (state.lang === "zh" ? "成绩单_" : "result_") + (r.name || "user") + ".png";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  tip.textContent = t("cardSaved");
+  tip.style.color = "var(--ok)";
+}
+
+function showResult() {
+  const r = state.result;
+  const pass = r.score >= CONFIG.passScore;
+  const ring = document.getElementById("scoreRing");
+  ring.className = "score-ring " + (pass ? "pass" : "fail");
+  const num = document.getElementById("scoreNum");
+  num.innerHTML = r.score + "<small>" + (state.lang === "zh" ? "分" : "pts") + "</small>";
+  num.style.color = pass ? "var(--ok)" : "var(--accent)";
+  document.getElementById("resultTitle").textContent = pass ? t("passTitle") : t("failTitle");
+  document.getElementById("resultSub").textContent = pass
+    ? t("passSub", { n: CONFIG.passScore })
+    : t("failSub", { n: CONFIG.passScore });
+  document.getElementById("ruName").textContent = r.name || "—";
+  document.getElementById("ruFactory").textContent = r.factory || "—";
+  document.getElementById("statCorrect").textContent = r.correct;
+  document.getElementById("statTotal").textContent = r.total;
+  document.getElementById("statTime").textContent = r.duration;
+
+  state.stamp = state.stamp || nowStamp();
+  if (state.cardDataUrl) {
+    document.getElementById("cardPreview").src = state.cardDataUrl;
+    document.getElementById("cardBox").classList.add("show");
+  } else {
+    document.getElementById("cardBox").classList.remove("show");
+    document.getElementById("cardPreview").removeAttribute("src");
+  }
+
+  const sendBtn = document.getElementById("sendScoreBtn");
+  const tip = document.getElementById("resultTip");
+  tip.style.color = "";
+  if (CONFIG.formUrl) {
+    sendBtn.style.display = "";
+    tip.textContent = t("sendTip");
+  } else {
+    sendBtn.style.display = "none";
+    tip.textContent = t("noFormTip");
+  }
+  document.getElementById("resultMask").classList.add("show");
+}
+
+document.getElementById("sendScoreBtn").addEventListener("click", () => {
+  const r = state.result;
+  if (!r) return;
+  const tip = document.getElementById("resultTip");
+
+  /* 模式一：复制成绩单 + 打开问卷（问卷星免费版可用） */
+  if (CONFIG.formMode !== "param") {
+    if (!CONFIG.formUrl) return;
+    copyText(buildResultLine()).then(ok => {
+      tip.textContent = ok ? t("copyOk") : t("copyFail");
+      tip.style.color = ok ? "var(--ok)" : "var(--accent)";
+      if (!ok) selectResultLine();
+    });
+    window.open(CONFIG.formUrl, "_blank");
+    return;
+  }
+
+  /* 模式二：URL 参数预填（需问卷星付费版自定义链接） */
+  let url;
+  try { url = new URL(CONFIG.formUrl); }
+  catch (e) { alert(t("formBad")); return; }
+  const k = CONFIG.formKeys;
+  const timeStr = state.stamp || nowStamp();
+  url.searchParams.set(k.name, r.name);
+  url.searchParams.set(k.factory, r.factory);
+  url.searchParams.set(k.score, String(r.score));
+  url.searchParams.set(k.correct, r.correct + "/" + r.total);
+  url.searchParams.set(k.duration, r.duration);
+  if (k.time) url.searchParams.set(k.time, timeStr);
+  // 空格统一编码为 %20，避免部分表单把 + 显示成字面加号
+  window.open(url.toString().replace(/\+/g, "%20"), "_blank");
+});
+
+document.getElementById("saveCardBtn").addEventListener("click", saveCard);
+
+/* 关闭成绩弹层并回到答题页：有错题就跳到第一道错题 */
+function closeResult() {
+  document.getElementById("resultMask").classList.remove("show");
+  const firstWrong = state.result && state.result.detail.find(d => !d.isRight);
+  if (firstWrong) {
+    const el = document.querySelector('.q[data-qi="' + firstWrong.qi + '"]');
+    if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("reviewBtn").addEventListener("click", closeResult);
+document.getElementById("resultCloseBtn").addEventListener("click", closeResult);
+
+document.getElementById("retryBtn").addEventListener("click", () => {
+  if (!confirm(t("confirmRetry"))) return;
+  state.answers = {};
+  state.quizStart = Date.now();
+  state.submitted = false;
+  state.result = null;
+  state.stamp = null;
+  state.cardDataUrl = null;
+  delete EXAM_MEM[state.course];
+  try { localStorage.removeItem(examKey(state.course)); } catch (e) {}
+  document.getElementById("resultMask").classList.remove("show");
+  renderSidebar();
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+/* ---------- 启动 ---------- */
+(function boot() {
+  /* 先判定入口参数，再读存储：预览模式要走自己那套键，不能读到正式数据 */
+  const isDemo = /[?&]demo=1\b/.test(location.search);
+  const isPreview = !isDemo && /[?&]preview=1\b/.test(location.search);
+  DEMO = isDemo;
+  NO_SAVE = isPreview;
+
+  const hasIdentity = loadIdentity();   /* 先读身份（含上次课程与语言） */
+  loadProgress();                       /* 再装配该课程并读取进度 */
+  document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
+  applyStaticTexts();
+  renderLangPills();
+  renderCourseTabs();
+
+  /* 演示入口：地址后加 ?demo=1
+     三门课直接视为已通过并打开证书页，用于检查证书与页面效果。
+     演示数据不写入本地存储，关掉页面就没了 */
+  if (DEMO) {
+    if (!state.name) { state.name = "演示学员"; state.factory = "演示工厂"; }
+    state.watched = new Array(TOTAL_VIDEOS).fill(true);
+    state.current = CERT_STEP;
+    enterApp();
+    return;
+  }
+
+  /* 测试入口：地址后加 ?preview=1
+     视频直接视为已看完、直达测验，用于检查题目效果。
+     进度与成绩存在独立前缀下，重载也能继续，不会污染正式数据。
+     正式发给学员的链接不要带这个参数 */
+  if (NO_SAVE) {
+    state.watched = state.watched.map(() => true);
+    if (state.current !== QUIZ_STEP && state.current !== CERT_STEP) state.current = TOTAL_VIDEOS;
+    if (!state.name) {
+      state.name = "预览";
+      state.factory = "";
+    }
+    saveProgress();
+    enterApp();
+    return;
+  }
+
+  if (hasIdentity && state.name) {
+    enterApp();
+  } else {
+    document.getElementById("gName").focus();
+  }
+})();
+</script>
+</body>
+</html>
